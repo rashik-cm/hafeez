@@ -1,0 +1,3506 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-contrasted">
+<head>
+  <meta charset="utf-8" />
+  <title>Hafeez — Web Designer, App Developer &amp; Video/Photo Editor</title>
+  <meta name="description" content="Portfolio of Hafeez — Creative Web Designer, App Developer, and Video &amp; Photo Editor." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fffced" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a1600'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='bold' font-size='40' fill='%23FFEF5F'%3EH.%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hafeez — Web Designer, App Developer &amp; Video/Photo Editor" />
+  <meta property="og:description" content="Creative portfolio of Hafeez: Websites, Mobile Apps, and Cinematic Photo &amp; Video Edits. Contact: hafeezafihafeez@gmail.com | @ha_feez.x" />
+  <meta property="og:image" content="/hafeez-portrait.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts matching Bigger Display + Editorial New + Fraktion Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3 + ScrollTrigger + EasePack (exact animation engine from sabith.vercel.app) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/EasePack.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --color-primary: #FFEF5F;
+      --color-secondary: #1a1600;
+      --color-shadow: #5a5000;
+      --color-white: #fff8eb;
+      --font-mono: 'Space Mono', monospace;
+      --font-editorial: 'Instrument Serif', Georgia, serif;
+      --font-bigger: 'Anton', 'Syne', sans-serif;
+    }
+
+    html.theme-contrasted {
+      --color-primary: #fffced;
+      --color-secondary: #1a1600;
+      --color-shadow: #4d4940;
+      --color-white: #fff8eb;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      text-shadow: none;
+    }
+
+    html {
+      margin: 0;
+      background-color: var(--color-secondary);
+      color: var(--color-secondary);
+      font-family: var(--font-editorial);
+      font-size: 16px;
+      line-height: 1.48;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+    }
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      position: relative;
+      margin: 0;
+      padding: 1rem;
+      min-height: 100vh;
+      background-color: var(--color-primary);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease;
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding: 0.5rem;
+      }
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ============================================================
+       INTRO CURTAIN (SITE-INTRO)
+       ============================================================ */
+    .site-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .site-intro__border {
+      --w: 1rem;
+      position: absolute;
+      background: var(--color-secondary);
+    }
+    @media (max-width: 767px) {
+      .site-intro__border { --w: 0.5rem; }
+    }
+    .site-intro__border--top { top: 0; left: 0; width: 100%; height: var(--w); transform-origin: 50% 0; }
+    .site-intro__border--left { top: 0; left: 0; width: var(--w); height: 100%; transform-origin: 0 50%; }
+    .site-intro__border--right { top: 0; right: 0; width: var(--w); height: 100%; transform-origin: 100% 50%; }
+
+    .site-intro__logo {
+      width: 5rem;
+      height: 5rem;
+      color: var(--color-secondary);
+    }
+
+    /* ============================================================
+       MAIN WRAPPER & HEADER
+       ============================================================ */
+    .site-wrapper {
+      position: relative;
+      z-index: 2;
+      background: var(--color-primary);
+      border: 1px solid var(--color-secondary);
+      transition: background-color 0.35s ease;
+    }
+
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      background: var(--color-primary);
+      border-bottom: 1px solid var(--color-secondary);
+      transition: background-color 0.35s ease;
+    }
+
+    .site-head__container {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      width: 100%;
+      height: 5.5rem;
+    }
+    @media (max-width: 767px) {
+      .site-head__container { height: 4rem; }
+    }
+
+    .sb-logo {
+      width: 5.5rem;
+      height: 100%;
+      border-right: 1px solid var(--color-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.25s ease, color 0.25s ease;
+      flex-shrink: 0;
+    }
+    .sb-logo:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+    @media (max-width: 767px) {
+      .sb-logo { width: 4rem; }
+    }
+
+    .sb-console {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1.25rem;
+      font: 400 10px/1.45 var(--font-mono);
+      text-transform: uppercase;
+      overflow: hidden;
+    }
+    @media (max-width: 980px) {
+      .sb-console { display: none; }
+    }
+    .sb-console__caret {
+      display: inline-block;
+      width: 6px;
+      height: 10px;
+      background: var(--color-secondary);
+      margin-left: 4px;
+      animation: caret-blink 0.9s infinite;
+      vertical-align: middle;
+    }
+    @keyframes caret-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .sb-status {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0 1.25rem;
+      border-left: 1px solid var(--color-secondary);
+      font: 400 10px/1.3 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    @media (max-width: 1120px) {
+      .sb-status { display: none; }
+    }
+
+    .sb-status__bot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--color-secondary);
+      background: var(--color-secondary);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s;
+    }
+    .sb-status__bot:hover { transform: scale(1.06); }
+    .bot-eyes { display: flex; gap: 5px; }
+    .bot-eye {
+      width: 10px;
+      height: 12px;
+      background: var(--color-primary);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      transition: height 0.18s ease;
+    }
+    .bot-pupil {
+      width: 4px;
+      height: 4px;
+      background: var(--color-secondary);
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+    .bot-mouth {
+      width: 14px;
+      height: 2.5px;
+      background: var(--color-primary);
+      border-radius: 2px;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .sb-status__bot.is-happy .bot-mouth {
+      height: 7px;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+    }
+    .sb-status__bot.is-sleeping .bot-eye {
+      height: 3px;
+    }
+
+    .sb-menu {
+      display: flex;
+      align-items: stretch;
+      border-left: 1px solid var(--color-secondary);
+    }
+    .sb-menu a {
+      display: flex;
+      align-items: center;
+      padding: 0 1.35rem;
+      font: 700 12px/1 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      border-right: 1px solid var(--color-secondary);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .sb-menu a:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+    @media (max-width: 767px) {
+      .sb-menu { display: none; }
+    }
+
+    .head-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0 1.1rem;
+      border: none;
+      border-left: 1px solid var(--color-secondary);
+      background: transparent;
+      color: var(--color-secondary);
+      font: 700 11px/1 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .head-btn:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+    .head-btn--solid {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+    .head-btn--solid:hover {
+      opacity: 0.9;
+    }
+
+    /* ============================================================
+       BINARY SEPARATOR (A-SEPARATOR)
+       ============================================================ */
+    .a-separator {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.35rem 1rem;
+      border-top: 1px solid var(--color-secondary);
+      border-bottom: 1px solid var(--color-secondary);
+      font: 400 10px/1 var(--font-mono);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      overflow: hidden;
+      user-select: none;
+      background: var(--color-primary);
+    }
+    .a-separator--dark {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+    .a__triangle {
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid currentColor;
+      flex-shrink: 0;
+    }
+    .a__binaries {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      opacity: 0.85;
+    }
+
+    /* ============================================================
+       HERO SECTION (S-HERO) + PERLIN NOISE WAVES (A-WAVES)
+       ============================================================ */
+    .s-hero {
+      position: relative;
+      min-height: calc(100vh - 6rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .a-waves {
+      --x: -20px;
+      --y: -20px;
+      --face-x: 0px;
+      --face-y: 0px;
+      position: relative;
+      width: 100%;
+      height: clamp(290px, 44vh, 460px);
+      overflow: hidden;
+      cursor: crosshair;
+      border-bottom: 1px solid var(--color-secondary);
+    }
+    .a-waves::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 3;
+      width: 0.5rem;
+      height: 0.5rem;
+      background: var(--color-secondary);
+      border-radius: 50%;
+      transform: translate3d(calc(var(--x) - 50%), calc(var(--y) - 50%), 0);
+      will-change: transform;
+      pointer-events: none;
+      content: "";
+    }
+    .a__face-layer {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 1;
+      width: min(48vh, 34vw, 28rem);
+      aspect-ratio: 1 / 1;
+      transform: translate3d(calc(-50% + var(--face-x)), calc(-50% + var(--face-y)), 0);
+      will-change: transform;
+      pointer-events: none;
+    }
+    @media (max-width: 987px) {
+      .a__face-layer { width: min(54vw, 18rem); }
+    }
+    @media (max-width: 576px) {
+      .a__face-layer { width: min(58vw, 15rem); }
+    }
+    .a__face {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      opacity: 0.62;
+      filter: grayscale(1) contrast(1.16) brightness(0.94);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 50%, transparent 78%);
+      mask-image: radial-gradient(circle at 50% 45%, #000 50%, transparent 78%);
+      animation: a-face-float 10s ease-in-out infinite;
+    }
+    @keyframes a-face-float {
+      0% { transform: translateZ(0) scale(1); }
+      50% { transform: translate3d(0, -1.25%, 0) scale(1.02); }
+      100% { transform: translateZ(0) scale(1); }
+    }
+    .a-waves svg {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .a-waves .a__line {
+      fill: none;
+      stroke: var(--color-secondary);
+      stroke-width: 1px;
+    }
+    .a-waves__badge {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 1rem;
+      padding: 0.25rem 0.6rem;
+      background: var(--color-primary);
+      border: 1px solid var(--color-secondary);
+      font: 700 9px/1.2 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .s-hero__body {
+      padding: 2.5rem 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    @media (max-width: 767px) {
+      .s-hero__body { padding: 1.5rem 1rem; }
+    }
+
+    .s-hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font: 700 11px/1.2 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .s-hero__title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.15em 0.08em;
+      margin: 0;
+      font-family: var(--font-bigger);
+      font-size: clamp(4.2rem, 12.5vw, 13.5rem);
+      line-height: 0.86;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    /* Kinetic 4-way split characters */
+    .char {
+      position: relative;
+      display: inline-block;
+      clip-path: inset(0 0.005em);
+      color: transparent;
+      cursor: pointer;
+      user-select: none;
+    }
+    .char__inner {
+      position: relative;
+      display: block;
+      color: transparent;
+      will-change: transform;
+    }
+    .char__inner::before {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      color: var(--color-secondary);
+      content: attr(data-letter) attr(data-letter) attr(data-letter);
+      white-space: nowrap;
+    }
+    .char__inner::after {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translate3d(0, -50%, 0);
+      color: var(--color-secondary);
+      word-break: break-all;
+      content: attr(data-letter) attr(data-letter) attr(data-letter);
+      line-height: 1;
+    }
+    @keyframes s-hero-move-to-left   { 0% { transform: translateZ(0); } to { transform: translate3d(-100%, 0, 0); } }
+    @keyframes s-hero-move-to-right  { 0% { transform: translateZ(0); } to { transform: translate3d(100%, 0, 0); } }
+    @keyframes s-hero-move-to-top    { 0% { transform: translateZ(0); } to { transform: translate3d(0, -100%, 0); } }
+    @keyframes s-hero-move-to-bottom { 0% { transform: translateZ(0); } to { transform: translate3d(0, 100%, 0); } }
+    .char.to-top .char__inner    { animation: s-hero-move-to-top 0.9s cubic-bezier(0.86, 0, 0.07, 1) 1 forwards; }
+    .char.to-bottom .char__inner { animation: s-hero-move-to-bottom 0.9s cubic-bezier(0.86, 0, 0.07, 1) 1 forwards; }
+    .char.to-left .char__inner   { animation: s-hero-move-to-left 0.9s cubic-bezier(0.86, 0, 0.07, 1) 1 forwards; }
+    .char.to-right .char__inner  { animation: s-hero-move-to-right 0.9s cubic-bezier(0.86, 0, 0.07, 1) 1 forwards; }
+
+    .hero-star {
+      width: 0.55em;
+      height: 0.55em;
+      fill: var(--color-secondary);
+      margin: 0 0.18em;
+      animation: spin360 14s linear infinite;
+    }
+    @keyframes spin360 { to { transform: rotate(360deg); } }
+
+    .s-hero__roles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 1px solid var(--color-secondary);
+      padding-top: 1.25rem;
+    }
+    .s-hero__subtitle {
+      font: 400 clamp(1.15rem, 2.8vw, 2.4rem)/1.1 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .s-hero__contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font: 700 12px/1.4 var(--font-mono);
+      text-transform: uppercase;
+    }
+    .s-hero__contacts a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      padding: 0.25rem 0.4rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .s-hero__contacts a:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+
+    /* ============================================================
+       ABOUT SECTION (S-ABOUT) WITH LIVE 3D PERSPECTIVE SVG GRID
+       ============================================================ */
+    .s-about {
+      --width: 44rem;
+      --offset-y: 0px;
+      position: relative;
+      z-index: 3;
+      padding: 11rem 1rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--color-secondary);
+    }
+    @media (max-width: 900px) {
+      .s-about { --width: 88vw; padding: 6rem 1rem; }
+    }
+
+    .s-about__grid-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .s-about__grid-svg path {
+      fill: none;
+      stroke: var(--color-secondary);
+      stroke-width: 1px;
+      opacity: 0.55;
+    }
+    .s-about__burst-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .s-about__inner {
+      position: relative;
+      z-index: 2;
+      margin: 0 auto;
+      width: var(--width);
+      max-width: 100%;
+      background: var(--color-primary);
+      border: 1px solid var(--color-secondary);
+      transform: translate3d(0, var(--offset-y), 0);
+      will-change: transform;
+      box-shadow: 10px 10px 0 var(--color-secondary);
+    }
+    .s-about__title {
+      margin: 0;
+      padding: 0.35rem 1rem;
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      font: 700 12px/1.6 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .s-about__content {
+      padding: 3rem 3.25rem;
+      font: 400 clamp(1.35rem, 2.2vw, 1.95rem)/1.42 var(--font-editorial);
+    }
+    @media (max-width: 767px) {
+      .s-about__content { padding: 2rem 1.4rem; }
+    }
+    .s-about__dot {
+      text-align: center;
+      font: 700 14px/1 var(--font-mono);
+      margin: 1rem 0;
+      opacity: 0.6;
+    }
+
+    .s-about__skills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--color-secondary);
+    }
+    @media (max-width: 640px) {
+      .s-about__skills { grid-template-columns: 1fr; }
+    }
+    .skill-tile {
+      padding: 1.25rem 1rem;
+      border-right: 1px solid var(--color-secondary);
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, transform 0.2s;
+      position: relative;
+    }
+    .skill-tile:last-child { border-right: none; }
+    @media (max-width: 640px) {
+      .skill-tile { border-right: none; border-bottom: 1px solid var(--color-secondary); }
+      .skill-tile:last-child { border-bottom: none; }
+    }
+    .skill-tile:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+    .skill-tile__num {
+      font: 700 10px/1 var(--font-mono);
+      opacity: 0.65;
+    }
+    .skill-tile__name {
+      font-family: var(--font-bigger);
+      font-size: 1.65rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin: 0.35rem 0 0.25rem;
+    }
+    .skill-tile__desc {
+      font: 400 11px/1.45 var(--font-mono);
+      opacity: 0.85;
+    }
+
+    /* ============================================================
+       S-WORK — EXACT SABITH SCROLL-ZOOMING CAPSULE TUNNEL!
+       ============================================================ */
+    .s-work {
+      --height: 360vh;
+      --scroll-progress: 0;
+      position: relative;
+      z-index: 5;
+      height: var(--height);
+      background: var(--color-primary);
+    }
+
+    .s-work__sticky {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Dark starry 3D cosmos inside the capsule */
+    .s-work__inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      clip-path: inset(0 0rem);
+      will-change: clip-path, transform;
+    }
+
+    .s-work__canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Ruler defines exact centered vertical capsule pill geometry */
+    .s-work__ruler {
+      --w: clamp(230px, 21vw, 315px);
+      position: absolute;
+      top: 10vh;
+      left: calc(50% - var(--w) / 2);
+      width: var(--w);
+      height: 80vh;
+      pointer-events: none;
+    }
+    @media (max-width: 900px) {
+      .s-work__ruler { --w: 36vw; }
+    }
+    @media (max-width: 576px) {
+      .s-work__ruler { --w: 56vw; }
+    }
+
+    /* Base hidden stacked W-O-R-K for letter measurement */
+    .s-work__title {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      font: 700 min(12rem, 19vh)/0.85 var(--font-bigger);
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .s-work__title__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .s-work__title__letter {
+      display: block;
+      line-height: 0.88;
+    }
+
+    /* 3D Scene inside the dark cosmos */
+    .s-work__scene {
+      --state: 0;
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      perspective: 42rem;
+      font: 700 min(12rem, 19vh)/0.85 var(--font-bigger);
+      text-transform: uppercase;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .s-work__scene__letter {
+      --progress: 0.5;
+      --iy: 0;
+      --head: calc((var(--progress) - 0.5) * -2);
+      --ahead: calc(var(--head) * var(--head));
+      position: absolute;
+      display: block;
+      line-height: 0.88;
+      color: var(--color-primary);
+      transform:
+        rotateY(calc(var(--head) * -10deg * var(--state)))
+        translate3d(
+          calc(var(--head) * 50vw * var(--state)),
+          calc(var(--iy) * 45% * var(--ahead) * var(--state)),
+          0
+        );
+      will-change: transform;
+      pointer-events: none;
+      user-select: none;
+    }
+    .s-work__scene__letter::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      color: var(--color-shadow);
+      opacity: min(var(--state) * 2, 1);
+      transform: scale(1.06, 1.03) translate3d(calc(var(--head) * 0.25rem * var(--state)), 0, 0);
+      content: attr(data-letter);
+    }
+
+    /* 3D Flying Work Cards inside the tunnel */
+    .s-work__card-wrap {
+      --progress: 1;
+      --y: 0;
+      --size: 1;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 5;
+      pointer-events: auto;
+      transform-style: preserve-3d;
+      transform:
+        rotateY(calc(var(--progress) * -20deg))
+        translate3d(
+          calc(var(--progress) * (54vw + 100%) - 50%),
+          calc(var(--y) * 32vh - 50%),
+          calc(var(--progress) * var(--progress) * -6rem)
+        )
+        scale(var(--size));
+      will-change: transform;
+      transition: opacity 0.2s;
+    }
+
+    .a-work-card {
+      display: block;
+      width: min(76vw, 31rem);
+      padding: 0.5rem;
+      background: var(--color-secondary);
+      border: 1px solid var(--color-primary);
+      box-shadow: 8px 8px 0 var(--color-shadow);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.25s ease;
+    }
+    .a-work-card:hover {
+      transform: scale(1.04);
+    }
+    .a-work-card__inner {
+      background: var(--color-primary);
+      color: var(--color-secondary);
+      border: 1px solid var(--color-secondary);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .a-work-card__img {
+      width: 100%;
+      height: 11.5rem;
+      object-fit: cover;
+      border: 1px solid var(--color-secondary);
+      display: block;
+    }
+    .a-work-card__title {
+      margin: 0;
+      font-family: var(--font-bigger);
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      line-height: 0.96;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .a-work-card__desc {
+      margin: 0;
+      font: 400 11px/1.45 var(--font-mono);
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .a-work-card__meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--color-secondary);
+      padding-top: 0.5rem;
+      font: 700 10px/1 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* SVG Capsule Mask Overlay (scales from 1 to maxScale!) */
+    .s-work__mask {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      will-change: transform;
+      transform-origin: 50% 50%;
+    }
+    .s-work__mask__svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .s-work__mask__path-outer {
+      fill: var(--color-primary);
+      fill-rule: evenodd;
+      stroke: var(--color-secondary);
+      stroke-width: 1px;
+    }
+    .s-work__mask__path-inner {
+      fill: var(--color-primary);
+      fill-rule: evenodd;
+      stroke: var(--color-secondary);
+      stroke-width: 1px;
+      transform: translate3d(0, calc(var(--scroll-progress) * 32px), 0);
+      will-change: transform;
+    }
+    .s-work__mask__path-lines {
+      fill: none;
+      stroke: var(--color-secondary);
+      stroke-width: 1px;
+    }
+
+    .s-work__hint {
+      position: absolute;
+      bottom: 1.15rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 7;
+      padding: 0.35rem 0.9rem;
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      font: 700 10px/1.2 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       ARCHIVE LIST + ADD PHOTO / WEB / APP SHOWCASE SECTION
+       ============================================================ */
+    .s-archive {
+      position: relative;
+      z-index: 6;
+      background: var(--color-primary);
+      border-top: 1px solid var(--color-secondary);
+      border-bottom: 1px solid var(--color-secondary);
+    }
+    .s-archive__head {
+      padding: 2.5rem;
+      border-bottom: 1px solid var(--color-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    @media (max-width: 767px) {
+      .s-archive__head { padding: 1.5rem 1rem; }
+    }
+    .s-archive__h2 {
+      margin: 0.25rem 0 0;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+      line-height: 0.95;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .filter-tab {
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--color-secondary);
+      background: transparent;
+      color: var(--color-secondary);
+      font: 700 11px/1 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-tab:hover,
+    .filter-tab.active {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem 2.5rem;
+      border-bottom: 1px solid var(--color-secondary);
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+    @media (max-width: 767px) {
+      .work-row { padding: 1.25rem 1rem; }
+    }
+    .work-row:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+    .work-row__left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex: 1;
+      min-width: 240px;
+    }
+    .work-row__thumb {
+      width: 72px;
+      height: 52px;
+      object-fit: cover;
+      border: 1px solid currentColor;
+      flex-shrink: 0;
+    }
+    .work-row__title {
+      margin: 0;
+      font-family: var(--font-bigger);
+      font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .work-row__desc {
+      margin: 0.35rem 0 0;
+      font: 400 11px/1.4 var(--font-mono);
+      opacity: 0.8;
+    }
+    .work-row__right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font: 700 11px/1 var(--font-mono);
+      text-transform: uppercase;
+    }
+    .work-row__tag {
+      padding: 0.3rem 0.6rem;
+      border: 1px solid currentColor;
+      font-size: 10px;
+    }
+    .work-row__del {
+      padding: 0.3rem 0.55rem;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font: 700 10px/1 var(--font-mono);
+      cursor: pointer;
+    }
+    .work-row__del:hover {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+
+    .s-archive__cta-bar {
+      padding: 2rem 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* ============================================================
+       S-MY-WAY: SUNBURST + 3D PERSPECTIVE FLOOR TEXT + DRAGGABLE CARDS
+       ============================================================ */
+    .s-my-way {
+      --padding: 22rem;
+      --distortion: 18;
+      position: relative;
+      z-index: 4;
+      min-height: 105vh;
+      padding: 7rem 1rem 12rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--color-secondary);
+      background: var(--color-primary);
+    }
+    @media (max-width: 767px) {
+      .s-my-way { --padding: 13rem; padding: 5rem 1rem 8rem; min-height: 85vh; }
+    }
+
+    .s-my-way__svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .s-my-way__svg path {
+      fill: none;
+      stroke: var(--color-secondary);
+      stroke-width: 1px;
+      opacity: 0.45;
+    }
+
+    .s-my-way__smiley {
+      position: relative;
+      z-index: 3;
+      width: 5.25rem;
+      height: 5.25rem;
+      border-radius: 9999px;
+      background: var(--color-primary);
+      border: 2px solid var(--color-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin360 12s linear infinite;
+      box-shadow: 0 0 0 8px var(--color-primary);
+    }
+
+    .s-my-way__objects {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      perspective: 900px;
+      perspective-origin: 50% 42%;
+      pointer-events: none;
+      transform-style: preserve-3d;
+    }
+
+    .a-object {
+      --x: 0px;
+      --y: 0px;
+      --z: -2000px;
+      --rx: 0;
+      --ry: 0;
+      --rz: 0;
+      --s: 0;
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      width: 240px;
+      background: var(--color-secondary);
+      padding: 0.55rem 0.55rem 0.45rem;
+      border: 1px solid var(--color-secondary);
+      box-shadow: 6px 6px 0 var(--color-shadow);
+      cursor: grab;
+      pointer-events: auto;
+      user-select: none;
+      transform:
+        translate3d(calc(var(--x) - 50%), calc(var(--y) - 50%), var(--z))
+        rotateX(calc(var(--rx) * 1deg))
+        rotateY(calc(var(--ry) * 1deg))
+        rotate(calc(var(--rz) * 1deg))
+        scale(var(--s));
+      will-change: transform;
+    }
+    .a-object:active { cursor: grabbing; }
+    .a-object img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+    .a-object__cap {
+      padding: 0.45rem 0 0.1rem;
+      color: var(--color-primary);
+      font: 700 10px/1.2 var(--font-mono);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .s-my-way__catcher {
+      position: relative;
+      z-index: 2;
+      margin-top: 2rem;
+      perspective: 600px;
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+    }
+    .s-my-way__crawl {
+      font-family: var(--font-bigger);
+      font-size: clamp(3.5rem, 11vw, 9.5rem);
+      line-height: 0.85;
+      text-transform: uppercase;
+      color: var(--color-secondary);
+      transform-origin: 50% 100%;
+      transform: rotateX(48deg);
+      will-change: transform;
+    }
+
+    /* ============================================================
+       S-CTA: WARPING SVG GRID + EXPANDING CIRCLE + SLICED "LET'S ROCK"
+       ============================================================ */
+    .s-cta-section {
+      position: relative;
+      z-index: 5;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--color-secondary);
+      background: var(--color-primary);
+    }
+
+    .s-cta__grid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .s-cta__grid path {
+      fill: none;
+      stroke: var(--color-secondary);
+      stroke-width: 1px;
+      opacity: 0.4;
+    }
+
+    .s-cta__hover {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(38rem, 90vw);
+      height: min(38rem, 90vw);
+      cursor: pointer;
+    }
+
+    .s-cta__button {
+      position: relative;
+      z-index: 5;
+      width: 6.5rem;
+      height: 6.5rem;
+      border-radius: 9999px;
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-bigger);
+      font-size: 2.6rem;
+      letter-spacing: 0.05em;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      user-select: none;
+    }
+    .s-cta__hover:hover .s-cta__button,
+    .s-cta__hover.is-active .s-cta__button {
+      transform: scale(1.45);
+    }
+
+    .s-cta__disk {
+      --size: min(38rem, 88vw);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 9999px;
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      clip-path: circle(0 at 50% 50%);
+      transition: clip-path 0.7s cubic-bezier(0.86, 0, 0.07, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .s-cta__hover:hover .s-cta__disk,
+    .s-cta__hover.is-active .s-cta__disk {
+      clip-path: circle(75% at 50% 50%);
+      pointer-events: auto;
+    }
+
+    @keyframes s-cta-char-up-down {
+      0% { transform: translateZ(0); animation-timing-function: cubic-bezier(.215, .61, .355, 1); }
+      25% { transform: translate3d(0, -45%, 0); animation-timing-function: cubic-bezier(.645, .045, .355, 1); }
+      75% { transform: translate3d(0, 45%, 0); animation-timing-function: cubic-bezier(.55, .055, .675, .19); }
+      100% { transform: translateZ(0); }
+    }
+    @keyframes s-cta-char-toggle {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+    .s-cta__line {
+      display: flex;
+      justify-content: center;
+      font-family: var(--font-bigger);
+      font-size: clamp(3.2rem, 11vw, 7.5rem);
+      line-height: 0.88;
+      text-transform: uppercase;
+    }
+    .s-cta__char {
+      position: relative;
+      display: inline-block;
+      height: 1.05em;
+    }
+    .s-cta__char:nth-child(1) { --delay: .1s; }
+    .s-cta__char:nth-child(2) { --delay: .2s; }
+    .s-cta__char:nth-child(3) { --delay: .3s; }
+    .s-cta__char:nth-child(4) { --delay: .4s; }
+    .s-cta__char:nth-child(5) { --delay: .5s; }
+    .s-cta__char__slice {
+      --offset: 0s;
+      --move-delay: calc(var(--delay) + var(--offset));
+      position: relative;
+      display: block;
+      height: 100%;
+      animation: s-cta-char-up-down 2s infinite var(--move-delay);
+    }
+    .s-cta__char__slice:not(:first-child) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      animation: s-cta-char-up-down 2s infinite var(--move-delay), s-cta-char-toggle 2s linear infinite var(--toggle-delay);
+    }
+    .s-cta__line--top .s-cta__char__slice { --toggle-delay: calc(var(--delay) + var(--offset) + .45s); }
+    .s-cta__line--bottom .s-cta__char__slice { --toggle-delay: calc(var(--delay) + var(--offset) + 1.45s); }
+    .s-cta__line--top .s-cta__char__slice:nth-child(2) { clip-path: inset(0 0 calc(100% - .04em) 0); --offset: .14s; }
+    .s-cta__line--top .s-cta__char__slice:nth-child(3) { clip-path: inset(0 0 calc(100% - .08em) 0); --offset: .10s; }
+    .s-cta__line--top .s-cta__char__slice:nth-child(4) { clip-path: inset(0 0 calc(100% - .12em) 0); --offset: .06s; }
+    .s-cta__line--bottom .s-cta__char__slice:nth-child(2) { clip-path: inset(calc(100% - .04em) 0 0 0); --offset: .14s; }
+    .s-cta__line--bottom .s-cta__char__slice:nth-child(3) { clip-path: inset(calc(100% - .08em) 0 0 0); --offset: .10s; }
+    .s-cta__line--bottom .s-cta__char__slice:nth-child(4) { clip-path: inset(calc(100% - .12em) 0 0 0); --offset: .06s; }
+
+    .cta-star {
+      position: absolute;
+      fill: var(--color-primary);
+      animation: starFloat 3.4s ease-in-out infinite;
+    }
+    @keyframes starFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-14px) scale(0.65); }
+    }
+
+    .cta-links {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      border: 1px solid var(--color-secondary);
+      font: 700 12px/1 var(--font-mono);
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      box-shadow: 4px 4px 0 var(--color-secondary);
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+    .cta-btn--dark {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+    .cta-btn--light {
+      background: var(--color-primary);
+      color: var(--color-secondary);
+    }
+    .cta-btn:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    /* Quick Contact Form */
+    .contact-form {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 34rem;
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .contact-form__row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    @media (max-width: 576px) {
+      .contact-form__row { grid-template-columns: 1fr; }
+    }
+    .brutal-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--color-secondary);
+      background: var(--color-primary);
+      color: var(--color-secondary);
+      font: 400 12px/1.4 var(--font-mono);
+      outline: none;
+    }
+    .brutal-input:focus {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+
+    /* Footer */
+    .site-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.5rem 2rem;
+      font: 700 11px/1.2 var(--font-mono);
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       MODALS (ADD ITEM + LIGHTBOX PREVIEW)
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(26, 22, 0, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.is-open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 34rem;
+      background: var(--color-primary);
+      color: var(--color-secondary);
+      border: 2px solid var(--color-secondary);
+      box-shadow: 10px 10px 0 var(--color-secondary);
+      padding: 1.75rem;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal-box--wide {
+      max-width: 52rem;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      border: none;
+      padding: 0.35rem 0.65rem;
+      font: 700 12px/1 var(--font-mono);
+      cursor: pointer;
+    }
+
+    .form-label {
+      display: block;
+      font: 700 11px/1 var(--font-mono);
+      text-transform: uppercase;
+      margin: 0.85rem 0 0.35rem;
+    }
+
+    /* ============================================================
+       ADMIN PANEL & PASSCODE GATE STYLES
+       ============================================================ */
+    .modal-box--admin {
+      max-width: 60rem;
+      padding: 1.5rem 1.75rem;
+    }
+    @media (max-width: 640px) {
+      .modal-box--admin { padding: 1.15rem; }
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .is-shaking {
+      animation: pinShake 0.36s ease;
+    }
+
+    .admin-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--color-secondary);
+      margin-bottom: 1rem;
+    }
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .admin-pane { display: none; }
+    .admin-pane.is-active { display: block; }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    @media (max-width: 640px) {
+      .admin-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .admin-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+    .admin-stat-card {
+      border: 1px solid var(--color-secondary);
+      padding: 0.75rem;
+      background: rgba(26, 22, 0, 0.04);
+    }
+    .admin-stat-card__val {
+      font-family: var(--font-bigger);
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .admin-stat-card__lbl {
+      font: 700 10px/1.2 var(--font-mono);
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+
+    .admin-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+    .admin-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem;
+      border: 1px solid var(--color-secondary);
+      background: rgba(26, 22, 0, 0.03);
+    }
+    .admin-item-row__info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+      min-width: 210px;
+    }
+    .admin-item-row__thumb {
+      width: 58px;
+      height: 44px;
+      object-fit: cover;
+      border: 1px solid var(--color-secondary);
+      flex-shrink: 0;
+    }
+    .admin-item-row__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .admin-mini-btn {
+      padding: 0.35rem 0.6rem;
+      border: 1px solid var(--color-secondary);
+      background: transparent;
+      color: var(--color-secondary);
+      font: 700 10px/1 var(--font-mono);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .admin-mini-btn:hover {
+      background: var(--color-secondary);
+      color: var(--color-primary);
+    }
+    .admin-mini-btn--danger:hover {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #fff;
+    }
+    .admin-preview-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      border: 1px dashed var(--color-secondary);
+    }
+    .admin-status-pill {
+      display: inline-block;
+      padding: 0.25rem 0.55rem;
+      background: var(--color-secondary);
+      color: var(--color-primary);
+      font: 700 10px/1 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. SITE INTRO CURTAIN -->
+  <div class="site-intro" id="siteIntro">
+    <svg class="site-intro__logo" viewBox="0 0 128 128" fill="none">
+      <rect class="intro-bar" x="14" y="12" width="22" height="104" fill="currentColor"></rect>
+      <rect class="intro-bar" x="92" y="12" width="22" height="104" fill="currentColor"></rect>
+      <path class="intro-cross" d="M25 64 H103" stroke="currentColor" stroke-width="20"></path>
+    </svg>
+    <div class="site-intro__border site-intro__border--top"></div>
+    <div class="site-intro__border site-intro__border--left"></div>
+    <div class="site-intro__border site-intro__border--right"></div>
+  </div>
+
+  <!-- 2. MAIN SITE WRAPPER -->
+  <div class="site-wrapper">
+
+    <!-- HEADER -->
+    <header class="site-head">
+      <div class="site-head__container">
+        <a href="#hero" class="sb-logo" title="Hafeez Home">
+          <span style="font:700 9px/1 var(--font-mono);opacity:0.65;">HFZ</span>
+          <span style="font-family:var(--font-bigger);font-size:2rem;line-height:0.9;">H.</span>
+        </a>
+
+        <div class="sb-console">
+          <div id="liveConsole"></div>
+        </div>
+
+        <div class="sb-status">
+          <div class="sb-status__bot" id="statusBot" title="Click to toggle mood">
+            <div class="bot-eyes">
+              <div class="bot-eye"><div class="bot-pupil js-pupil"></div></div>
+              <div class="bot-eye"><div class="bot-pupil js-pupil"></div></div>
+            </div>
+            <div class="bot-mouth"></div>
+          </div>
+          <div>
+            <div style="opacity:0.55;font-size:8px;">LOCAL TIME</div>
+            <div id="clockDisplay" style="font-weight:700;font-size:12px;">00:00:00</div>
+          </div>
+        </div>
+
+        <nav class="sb-menu">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#archive">Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="head-btn" onclick="toggleContrast()" title="Toggle Contrast Theme">
+          <i data-lucide="sun-moon" style="width:16px;height:16px;"></i>
+        </button>
+
+        <button class="head-btn head-btn--solid" id="headerAdminBtn" onclick="openAdminGate()">
+          <i data-lucide="lock" id="headerAdminIcon" style="width:15px;height:15px;"></i>
+          <span id="headerAdminText">Admin</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION + PERLIN NOISE WAVES -->
+    <section id="hero" class="s-hero">
+      <div class="a-waves" id="aWaves">
+        <div class="a__face-layer" aria-hidden="true">
+          <img class="a__face" id="heroFaceImg" src="hafeez-portrait.png" alt="Hafeez portrait sketch" width="1024" height="1024" loading="eager" />
+        </div>
+        <svg id="wavesSvg"></svg>
+        <div class="a-waves__badge">PERLIN WAVES // MOVE CURSOR</div>
+      </div>
+
+      <div class="a-separator">
+        <span class="a__triangle"></span>
+        <span class="a__binaries js-binary-bar">
+          1001000 1100001 1100110 1100101 1100101 1111010 &nbsp;//&nbsp; WEB DESIGNER &nbsp;//&nbsp; APP DEVELOPER &nbsp;//&nbsp; VIDEO &amp; PHOTO EDITOR &nbsp;//&nbsp; 1001000 1100001 1100110 1100101 1100101 1111010
+        </span>
+        <span class="a__triangle"></span>
+      </div>
+
+      <div class="s-hero__body">
+        <div class="s-hero__meta">
+          <span id="heroAvailability">&#9679; AVAILABLE FOR FREELANCE &amp; CREATIVE COLLABS</span>
+          <span>PORTFOLIO EDITION 2026</span>
+        </div>
+
+        <h1 class="s-hero__title" id="heroTitleBox">
+          <span id="heroLettersWrap" style="display:inline-flex;flex-wrap:wrap;align-items:center;">
+            <span class="char" data-letter="H"><span class="char__inner" data-letter="H">H</span></span>
+            <span class="char" data-letter="A"><span class="char__inner" data-letter="A">A</span></span>
+            <span class="char" data-letter="F"><span class="char__inner" data-letter="F">F</span></span>
+            <span class="char" data-letter="E"><span class="char__inner" data-letter="E">E</span></span>
+            <span class="char" data-letter="E"><span class="char__inner" data-letter="E">E</span></span>
+            <span class="char" data-letter="Z"><span class="char__inner" data-letter="Z">Z</span></span>
+          </span>
+          <svg class="hero-star" viewBox="0 0 49 49">
+            <path d="m24.5 0 3.3 21.2L49 24.5l-21.2 3.3L24.5 49l-3.3-21.2L0 24.5l21.2-3.3L24.5 0z"></path>
+          </svg>
+          <span style="font-family:var(--font-editorial);font-style:italic;font-size:clamp(2.4rem,5.5vw,5.2rem);text-transform:none;letter-spacing:-0.02em;">Portfolio</span>
+        </h1>
+
+        <div class="s-hero__roles">
+          <div class="s-hero__subtitle" id="heroSubtitle">
+            WEB DESIGNER &bull; APP DEVELOPER &bull; EDITOR
+          </div>
+          <div class="s-hero__contacts">
+            <a class="js-email-link" href="mailto:hafeezafihafeez@gmail.com">hafeezafihafeez@gmail.com</a>
+            <a class="js-insta-link" href="https://instagram.com/ha_feez.x" target="_blank" rel="noopener noreferrer">@ha_feez.x</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION WITH 3D PERSPECTIVE SVG GRID & PARTICLE BURST -->
+    <section id="about" class="s-about">
+      <svg class="s-about__grid-svg" id="aboutGridSvg">
+        <path id="aboutGridPath" d=""></path>
+      </svg>
+      <canvas class="s-about__burst-canvas" id="aboutBurstCanvas"></canvas>
+
+      <div class="s-about__inner" id="aboutCard">
+        <h2 class="s-about__title">[01] ABOUT HAFEEZ — MULTI-DISCIPLINARY CREATOR</h2>
+
+        <div class="s-about__content">
+          <p id="aboutBio1" style="margin:0;">
+            I'm <strong>Hafeez</strong> — a creative <em>Web Designer</em>, <em>App Developer</em>, and <em>Photo &amp; Video Editor</em> crafting bold digital products and high-voltage visual stories.
+          </p>
+          <div class="s-about__dot">&middot;</div>
+          <p id="aboutBio2" style="margin:0;">
+            From kinetic web experiences and high-speed mobile applications to cinematic color grades, viral reels, and editorial photo retouching — every pixel and frame is engineered for impact.
+          </p>
+        </div>
+
+        <div class="s-about__skills">
+          <div class="skill-tile js-skill-tile">
+            <div class="skill-tile__num">[01]</div>
+            <div class="skill-tile__name">Web Designer</div>
+            <div class="skill-tile__desc">Interactive UI/UX, GSAP animations, Framer/Next.js &amp; editorial layouts.</div>
+          </div>
+          <div class="skill-tile js-skill-tile">
+            <div class="skill-tile__num">[02]</div>
+            <div class="skill-tile__name">App Developer</div>
+            <div class="skill-tile__desc">Flutter, React Native, real-time APIs &amp; fluid mobile interactions.</div>
+          </div>
+          <div class="skill-tile js-skill-tile">
+            <div class="skill-tile__num">[03]</div>
+            <div class="skill-tile__name">Photo &amp; Video Editor</div>
+            <div class="skill-tile__desc">Premiere, After Effects, Photoshop retouching &amp; cinematic grading.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BINARY SEPARATOR -->
+    <div class="a-separator a-separator--dark">
+      <span class="a__triangle"></span>
+      <span class="a__binaries js-binary-bar">
+        SCROLL THROUGH THE CAPSULE BELOW &nbsp;//&nbsp; 1010110 1001111 1010010 1001011 &nbsp;//&nbsp; INTERACTIVE 3D TUNNEL
+      </span>
+      <span class="a__triangle"></span>
+    </div>
+
+    <!-- ============================================================
+         S-WORK: THE EXACT SABITH CAPSULE SCROLL-ZOOM TUNNEL!
+         ============================================================ -->
+    <section id="work" class="s-work">
+      <div class="s-work__sticky">
+
+        <!-- Dark Cosmic Tunnel Interior -->
+        <div class="s-work__inner" id="workInner">
+          <canvas class="s-work__canvas" id="workDotsCanvas"></canvas>
+
+          <!-- Ruler for exact centered pill dimensions -->
+          <div class="s-work__ruler" id="workRuler"></div>
+
+          <!-- Measurement Letters (hidden) -->
+          <h2 class="s-work__title" id="workTitleRef">
+            <span class="s-work__title__inner">
+              <span class="s-work__title__letter js-measure-letter">W</span>
+              <span class="s-work__title__letter js-measure-letter">O</span>
+              <span class="s-work__title__letter js-measure-letter">R</span>
+              <span class="s-work__title__letter js-measure-letter">K</span>
+            </span>
+          </h2>
+
+          <!-- 3D Perspective Scene (Ghost W-O-R-K + Flying Cards) -->
+          <div class="s-work__scene" id="workScene"></div>
+        </div>
+
+        <!-- Scaling SVG Capsule Mask (Zooms right through the capsule!) -->
+        <div class="s-work__mask" id="workMask">
+          <svg class="s-work__mask__svg" id="workMaskSvg">
+            <path class="s-work__mask__path-inner" id="maskPathInner" d=""></path>
+            <path class="s-work__mask__path-outer" id="maskPathOuter" d=""></path>
+            <path class="s-work__mask__path-lines" id="maskPathLines" d=""></path>
+          </svg>
+        </div>
+
+        <div class="s-work__hint" id="workHint">↓ SCROLL TO ZOOM INTO WORK TUNNEL ↓</div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FILTERABLE ARCHIVE & UPLOAD SHOWCASE (ADD PHOTOS / WEBS / APPS)
+         ============================================================ -->
+    <section id="archive" class="s-archive">
+      <div class="s-archive__head">
+        <div>
+          <div style="font:700 11px/1 var(--font-mono);opacity:0.65;letter-spacing:0.12em;">[02] COMPLETE SHOWCASE</div>
+          <h2 class="s-archive__h2">Edits, Websites &amp; Apps.</h2>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-tab active" onclick="filterWorks('all', this)">ALL</button>
+          <button class="filter-tab" onclick="filterWorks('photo', this)">EDIT PHOTOS</button>
+          <button class="filter-tab" onclick="filterWorks('web', this)">WEBSITES</button>
+          <button class="filter-tab" onclick="filterWorks('app', this)">APPS</button>
+          <button class="filter-tab" onclick="filterWorks('video', this)">VIDEO EDITS</button>
+        </div>
+      </div>
+
+      <div id="archiveRows"></div>
+
+      <div class="s-archive__cta-bar">
+        <div>
+          <div style="font-family:var(--font-bigger);font-size:1.75rem;text-transform:uppercase;">Manage Showcase via Admin Panel</div>
+          <div style="font:400 12px/1.4 var(--font-mono);opacity:0.75;">Protected by Admin passcode &mdash; add, edit, reorder, or delete edit photos, websites, apps &amp; profile settings.</div>
+        </div>
+        <button class="cta-btn cta-btn--dark" id="archiveAdminBtn" style="cursor:pointer;" onclick="openAdminGate()">
+          <i data-lucide="shield-check" style="width:16px;height:16px;"></i>
+          <span id="archiveAdminText">Open Admin Panel</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         S-MY-WAY: SUNBURST RAYS + 3D PERSPECTIVE CRAWL + DRAGGABLE CARDS
+         ============================================================ -->
+    <section class="s-my-way" id="myWaySection">
+      <svg class="s-my-way__svg" id="myWaySvg">
+        <path id="myWayPath" d=""></path>
+      </svg>
+
+      <div class="s-my-way__smiley" id="myWaySmiley" title="Drag the flying cards!">
+        <svg width="50" height="50" viewBox="0 0 49 49" fill="var(--color-secondary)">
+          <path d="m24.5 0 3.3 21.2L49 24.5l-21.2 3.3L24.5 49l-3.3-21.2L0 24.5l21.2-3.3L24.5 0z"></path>
+        </svg>
+      </div>
+
+      <div class="s-my-way__objects" id="myWayObjects"></div>
+
+      <div class="s-my-way__catcher">
+        <div class="s-my-way__crawl" id="myWayCrawl">
+          WEB &bull; APPS<br />PHOTO &bull; VIDEO<br />EDITS
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         S-CTA: WARPING SVG GRID + EXPANDING "GO -> LET'S ROCK"
+         ============================================================ -->
+    <section id="contact" class="s-cta-section">
+      <svg class="s-cta__grid" id="ctaGridSvg">
+        <path id="ctaGridPath" d=""></path>
+      </svg>
+
+      <div style="position:relative;z-index:3;font:700 11px/1 var(--font-mono);letter-spacing:0.14em;opacity:0.65;margin-bottom:0.5rem;">
+        [03] HOVER CIRCLE TO ACTIVATE
+      </div>
+
+      <div class="s-cta__hover" id="ctaHover">
+        <div class="s-cta__button" id="ctaGoBtn">GO</div>
+
+        <div class="s-cta__disk">
+          <svg class="cta-star" style="top:14%;left:18%;width:30px;height:30px;" viewBox="0 0 49 49"><path d="m24.5 0 3.3 21.2L49 24.5l-21.2 3.3L24.5 49l-3.3-21.2L0 24.5l21.2-3.3L24.5 0z"></path></svg>
+          <svg class="cta-star" style="top:18%;right:18%;width:34px;height:34px;animation-delay:-1.1s;" viewBox="0 0 49 49"><path d="m24.5 0 3.3 21.2L49 24.5l-21.2 3.3L24.5 49l-3.3-21.2L0 24.5l21.2-3.3L24.5 0z"></path></svg>
+          <svg class="cta-star" style="bottom:16%;left:20%;width:28px;height:28px;animation-delay:-2s;" viewBox="0 0 49 49"><path d="m24.5 0 3.3 21.2L49 24.5l-21.2 3.3L24.5 49l-3.3-21.2L0 24.5l21.2-3.3L24.5 0z"></path></svg>
+          <svg class="cta-star" style="bottom:16%;right:20%;width:32px;height:32px;animation-delay:-0.6s;" viewBox="0 0 49 49"><path d="m24.5 0 3.3 21.2L49 24.5l-21.2 3.3L24.5 49l-3.3-21.2L0 24.5l21.2-3.3L24.5 0z"></path></svg>
+
+          <div class="s-cta__line s-cta__line--top">
+            <span class="s-cta__char"><span class="s-cta__char__slice">L</span><span class="s-cta__char__slice">L</span><span class="s-cta__char__slice">L</span><span class="s-cta__char__slice">L</span></span>
+            <span class="s-cta__char"><span class="s-cta__char__slice">E</span><span class="s-cta__char__slice">E</span><span class="s-cta__char__slice">E</span><span class="s-cta__char__slice">E</span></span>
+            <span class="s-cta__char"><span class="s-cta__char__slice">T</span><span class="s-cta__char__slice">T</span><span class="s-cta__char__slice">T</span><span class="s-cta__char__slice">T</span></span>
+            <span class="s-cta__char"><span class="s-cta__char__slice">'</span><span class="s-cta__char__slice">'</span><span class="s-cta__char__slice">'</span><span class="s-cta__char__slice">'</span></span>
+            <span class="s-cta__char"><span class="s-cta__char__slice">S</span><span class="s-cta__char__slice">S</span><span class="s-cta__char__slice">S</span><span class="s-cta__char__slice">S</span></span>
+          </div>
+          <div class="s-cta__line s-cta__line--bottom">
+            <span class="s-cta__char"><span class="s-cta__char__slice">R</span><span class="s-cta__char__slice">R</span><span class="s-cta__char__slice">R</span><span class="s-cta__char__slice">R</span></span>
+            <span class="s-cta__char"><span class="s-cta__char__slice">O</span><span class="s-cta__char__slice">O</span><span class="s-cta__char__slice">O</span><span class="s-cta__char__slice">O</span></span>
+            <span class="s-cta__char"><span class="s-cta__char__slice">C</span><span class="s-cta__char__slice">C</span><span class="s-cta__char__slice">C</span><span class="s-cta__char__slice">C</span></span>
+            <span class="s-cta__char"><span class="s-cta__char__slice">K</span><span class="s-cta__char__slice">K</span><span class="s-cta__char__slice">K</span><span class="s-cta__char__slice">K</span></span>
+          </div>
+
+          <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:0.35rem;font:700 12px/1.3 var(--font-mono);">
+            <a class="js-email-link" href="mailto:hafeezafihafeez@gmail.com" style="text-decoration:underline;">hafeezafihafeez@gmail.com</a>
+            <a class="js-insta-link" href="https://instagram.com/ha_feez.x" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">@ha_feez.x</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-links">
+        <a href="mailto:hafeezafihafeez@gmail.com" class="cta-btn cta-btn--dark js-email-btn">
+          <i data-lucide="mail" style="width:15px;height:15px;"></i>
+          <span class="js-email-text">hafeezafihafeez@gmail.com</span>
+        </a>
+        <a href="https://instagram.com/ha_feez.x" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--light js-insta-btn">
+          <i data-lucide="instagram" style="width:15px;height:15px;"></i>
+          <span class="js-insta-text">@ha_feez.x</span>
+        </a>
+      </div>
+
+      <form class="contact-form" onsubmit="sendEmailForm(event)">
+        <div class="contact-form__row">
+          <input class="brutal-input" id="fName" type="text" required placeholder="YOUR NAME" />
+          <input class="brutal-input" id="fContact" type="text" required placeholder="YOUR GMAIL / INSTA" />
+        </div>
+        <textarea class="brutal-input" id="fMsg" rows="3" required placeholder="TELL ME ABOUT YOUR WEBSITE, APP OR PHOTO/VIDEO EDIT..."></textarea>
+        <button type="submit" class="cta-btn cta-btn--dark" style="justify-content:center;cursor:pointer;">
+          SEND MESSAGE &rarr;
+        </button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-foot">
+      <div id="footerBrandText">&copy; 2026 HAFEEZ &bull; WEB DESIGNER &bull; APP DEV &bull; EDITOR</div>
+      <div style="display:flex;gap:1.25rem;align-items:center;">
+        <a class="js-email-href" href="mailto:hafeezafihafeez@gmail.com">GMAIL</a>
+        <a class="js-insta-href" href="https://instagram.com/ha_feez.x" target="_blank" rel="noopener noreferrer">INSTAGRAM (<span class="js-insta-text">@ha_feez.x</span>)</a>
+        <a href="#hero">TOP &uarr;</a>
+        <button type="button" onclick="openAdminGate()" class="admin-mini-btn">ADMIN</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL: ADMIN PASSCODE GATE (PASS: 974449) -->
+  <div class="modal-overlay" id="adminAuthModal" onclick="if(event.target===this)closeAdminAuth()">
+    <div class="modal-box" id="adminAuthBox" style="max-width:26rem;">
+      <button class="modal-close" onclick="closeAdminAuth()">CLOSE [ESC]</button>
+      <div style="font:700 10px/1 var(--font-mono);opacity:0.65;">PROTECTED ACCESS</div>
+      <h3 style="margin:0.35rem 0 0.5rem;font-family:var(--font-editorial);font-style:italic;font-size:2.1rem;">Admin Login</h3>
+      <p style="margin:0 0 1rem;font:400 11px/1.45 var(--font-mono);opacity:0.8;">
+        Enter your 6-digit admin passcode to manage edit photos, websites, apps, profile info, and inquiries.
+      </p>
+
+      <form onsubmit="verifyAdminPass(event)">
+        <label class="form-label" for="adminPinInput">Passcode</label>
+        <input
+          class="brutal-input"
+          id="adminPinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="12"
+          autocomplete="off"
+          required
+          placeholder="••••••"
+          style="font-size:1.25rem;letter-spacing:0.35em;text-align:center;"
+        />
+        <div id="adminAuthError" style="display:none;margin-top:0.5rem;color:#b91c1c;font:700 11px/1.3 var(--font-mono);">
+          INVALID PASSCODE. TRY AGAIN.
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.65rem;margin-top:1.15rem;">
+          <button type="button" class="filter-tab" onclick="closeAdminAuth()">Cancel</button>
+          <button type="submit" class="filter-tab active">Unlock Panel &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: FULL ADMIN PANEL -->
+  <div class="modal-overlay" id="adminPanelModal" onclick="if(event.target===this)closeAdminPanel()">
+    <div class="modal-box modal-box--admin">
+      <div class="admin-header-bar">
+        <div>
+          <span class="admin-status-pill">ADMIN UNLOCKED</span>
+          <h3 style="margin:0.4rem 0 0;font-family:var(--font-editorial);font-style:italic;font-size:2rem;line-height:1;">
+            Hafeez Control Center
+          </h3>
+        </div>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <button type="button" class="admin-mini-btn admin-mini-btn--danger" onclick="lockAdminSession()">Lock Admin</button>
+          <button type="button" class="modal-close" style="position:static;" onclick="closeAdminPanel()">CLOSE [ESC]</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="filter-tab active js-admin-tab" onclick="switchAdminTab('works', this)">Works &amp; Edits</button>
+        <button type="button" class="filter-tab js-admin-tab" onclick="switchAdminTab('profile', this)">Profile &amp; Hero</button>
+        <button type="button" class="filter-tab js-admin-tab" onclick="switchAdminTab('inbox', this)">Stats &amp; Inbox (<span id="adminInboxCount">0</span>)</button>
+        <button type="button" class="filter-tab js-admin-tab" onclick="switchAdminTab('system', this)">Backup &amp; Reset</button>
+      </div>
+
+      <!-- TAB 1: WORKS MANAGER (ADD / EDIT / REORDER / DELETE) -->
+      <div class="admin-pane is-active" id="adminPane-works">
+        <form onsubmit="submitAdminWork(event)" id="adminWorkForm" style="border:1px solid var(--color-secondary);padding:1rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+            <strong id="adminWorkFormTitle" style="font:700 12px/1 var(--font-mono);text-transform:uppercase;">+ Add New Photo / Web / App / Video</strong>
+            <button type="button" id="cancelEditBtn" class="admin-mini-btn" style="display:none;" onclick="resetWorkForm()">Cancel Edit</button>
+          </div>
+          <input type="hidden" id="editWorkId" value="" />
+
+          <div class="admin-grid-2">
+            <div>
+              <label class="form-label" style="margin-top:0.35rem;">Category</label>
+              <select class="brutal-input" id="inCat">
+                <option value="photo">Edit Photo / Graphic</option>
+                <option value="web">Website / Web Design</option>
+                <option value="app">Mobile App</option>
+                <option value="video">Video Edit / Reel</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" style="margin-top:0.35rem;">Year</label>
+              <input class="brutal-input" id="inYear" type="text" value="2026" maxlength="10" required />
+            </div>
+          </div>
+
+          <div class="admin-grid-2">
+            <div>
+              <label class="form-label">Project / Edit Title</label>
+              <input class="brutal-input" id="inTitle" type="text" required placeholder="e.g. Cyberpunk Retouch / Portfolio Web" />
+            </div>
+            <div>
+              <label class="form-label">Live URL / Instagram Link (Optional)</label>
+              <input class="brutal-input" id="inLink" type="text" placeholder="https://instagram.com/ha_feez.x" />
+            </div>
+          </div>
+
+          <label class="form-label">Description</label>
+          <input class="brutal-input" id="inDesc" type="text" required placeholder="e.g. Color grading, glow VFX, responsive UI" />
+
+          <label class="form-label">Upload Image from Device OR Paste Image URL</label>
+          <div class="admin-grid-2">
+            <input class="brutal-input" id="inUrl" type="url" placeholder="https://... (optional)" oninput="previewAdminUploadUrl(this.value)" />
+            <input id="inFile" type="file" accept="image/*" style="font:400 11px var(--font-mono);align-self:center;" onchange="previewAdminUploadFile(this)" />
+          </div>
+
+          <div class="admin-preview-strip" id="adminImgPreviewStrip" style="display:none;">
+            <img id="adminImgPreview" src="" alt="Preview" style="width:68px;height:48px;object-fit:cover;border:1px solid var(--color-secondary);" />
+            <span style="font:400 11px/1.3 var(--font-mono);opacity:0.8;">Image ready to save into your showcase &amp; 3D tunnel.</span>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:0.65rem;margin-top:1rem;">
+            <button type="submit" id="saveWorkBtn" class="filter-tab active">Save &amp; Animate</button>
+          </div>
+        </form>
+
+        <div style="margin-top:1.25rem;font:700 11px/1 var(--font-mono);text-transform:uppercase;opacity:0.75;">
+          Current Portfolio Items (<span id="adminWorksTotal">0</span>)
+        </div>
+        <div class="admin-item-list" id="adminWorksList"></div>
+      </div>
+
+      <!-- TAB 2: PROFILE & HERO SETTINGS -->
+      <div class="admin-pane" id="adminPane-profile">
+        <form onsubmit="saveAdminProfile(event)" style="border:1px solid var(--color-secondary);padding:1rem;">
+          <div class="admin-grid-2">
+            <div>
+              <label class="form-label" style="margin-top:0.35rem;">Hero Kinetic Name</label>
+              <input class="brutal-input" id="profName" type="text" required maxlength="14" />
+            </div>
+            <div>
+              <label class="form-label" style="margin-top:0.35rem;">Availability Status</label>
+              <input class="brutal-input" id="profStatus" type="text" required />
+            </div>
+          </div>
+
+          <label class="form-label">Hero Subtitle / Skills Line</label>
+          <input class="brutal-input" id="profSubtitle" type="text" required />
+
+          <div class="admin-grid-2">
+            <div>
+              <label class="form-label">Gmail Address</label>
+              <input class="brutal-input" id="profEmail" type="email" required />
+            </div>
+            <div>
+              <label class="form-label">Instagram Username (without @)</label>
+              <input class="brutal-input" id="profInsta" type="text" required />
+            </div>
+          </div>
+
+          <label class="form-label">About Paragraph 1</label>
+          <textarea class="brutal-input" id="profBio1" rows="2" required></textarea>
+
+          <label class="form-label">About Paragraph 2</label>
+          <textarea class="brutal-input" id="profBio2" rows="2" required></textarea>
+
+          <label class="form-label">Hero Portrait / Sketch Image (Optional Custom Upload)</label>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+            <input id="profFaceFile" type="file" accept="image/*" style="font:400 11px var(--font-mono);" />
+            <button type="button" class="admin-mini-btn" onclick="resetHeroFace()">Use Default Sketch</button>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:0.65rem;margin-top:1rem;">
+            <button type="submit" class="filter-tab active">Apply Profile Changes</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 3: STATS & INQUIRIES -->
+      <div class="admin-pane" id="adminPane-inbox">
+        <div class="admin-stat-grid" id="adminStatsGrid"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+          <strong style="font:700 11px/1 var(--font-mono);text-transform:uppercase;">Contact Form Inquiries</strong>
+          <button type="button" class="admin-mini-btn admin-mini-btn--danger" onclick="clearInquiries()">Clear All</button>
+        </div>
+        <div class="admin-item-list" id="adminInboxList"></div>
+      </div>
+
+      <!-- TAB 4: BACKUP & RESET -->
+      <div class="admin-pane" id="adminPane-system">
+        <div style="border:1px solid var(--color-secondary);padding:1rem;display:flex;flex-direction:column;gap:1rem;">
+          <div>
+            <strong style="font:700 12px/1 var(--font-mono);text-transform:uppercase;">Export / Import Portfolio Backup</strong>
+            <p style="margin:0.35rem 0 0.75rem;font:400 11px/1.4 var(--font-mono);opacity:0.8;">
+              Download all your uploaded photos, websites, apps, profile settings, and inquiries as a JSON file, or restore a backup anytime.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+              <button type="button" class="filter-tab active" onclick="exportPortfolioBackup()">Export JSON Backup</button>
+              <label class="filter-tab" style="display:inline-block;">
+                Import JSON Backup
+                <input type="file" accept="application/json" style="display:none;" onchange="importPortfolioBackup(this)" />
+              </label>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--color-secondary);padding-top:1rem;">
+            <strong style="font:700 12px/1 var(--font-mono);text-transform:uppercase;">Restore Defaults</strong>
+            <p style="margin:0.35rem 0 0.75rem;font:400 11px/1.4 var(--font-mono);opacity:0.8;">
+              Reset starter projects or profile text back to the original template values.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <button type="button" class="admin-mini-btn admin-mini-btn--danger" onclick="resetWorksToDefault()">Reset Works</button>
+              <button type="button" class="admin-mini-btn admin-mini-btn--danger" onclick="resetProfileToDefault()">Reset Profile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LIGHTBOX PREVIEW -->
+  <div class="modal-overlay" id="previewModal" onclick="if(event.target===this)closePreview()">
+    <div class="modal-box modal-box--wide">
+      <button class="modal-close" onclick="closePreview()">CLOSE [ESC]</button>
+      <div id="pvTag" style="font:700 11px/1 var(--font-mono);text-transform:uppercase;margin-bottom:0.75rem;"></div>
+      <div style="border:1px solid var(--color-secondary);background:#1a1600;display:flex;justify-content:center;max-height:62vh;overflow:hidden;">
+        <img id="pvImg" src="" alt="Preview" style="max-height:62vh;width:auto;max-width:100%;object-fit:contain;" />
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-top:1rem;">
+        <div>
+          <h4 id="pvTitle" style="margin:0;font-family:var(--font-bigger);font-size:1.85rem;text-transform:uppercase;"></h4>
+          <p id="pvDesc" style="margin:0.3rem 0 0;font:400 12px/1.4 var(--font-mono);opacity:0.8;"></p>
+        </div>
+        <a id="pvLink" href="#" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--dark" style="display:none;">Visit Link &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger, SlowMo);
+
+    // =========================================================================
+    // DATA STORE (Defaults + LocalStorage Custom Photos / Webs / Apps)
+    // =========================================================================
+    const defaultWorks = [
+      {
+        id: 1,
+        title: "NEON CYBERPUNK EDIT",
+        category: "photo",
+        year: "2026",
+        desc: "Color graded with split-toning, cinematic grain, and glowing skin highlights.",
+        img: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1000&q=80",
+        tag: "PHOTO EDIT",
+        link: "https://instagram.com/ha_feez.x"
+      },
+      {
+        id: 2,
+        title: "AURA FINTECH MOBILE APP",
+        category: "app",
+        year: "2026",
+        desc: "Cross-platform iOS & Android dashboard with fluid gestures and dark neon UI.",
+        img: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1000&q=80",
+        tag: "APP DEV",
+        link: "#"
+      },
+      {
+        id: 3,
+        title: "HYPERSPHERE STUDIO WEB",
+        category: "web",
+        year: "2026",
+        desc: "Interactive studio website with GSAP ScrollTrigger tunnels and custom typography.",
+        img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+        tag: "WEB DESIGN",
+        link: "#"
+      },
+      {
+        id: 4,
+        title: "CINEMATIC DRONE REEL",
+        category: "video",
+        year: "2026",
+        desc: "4K speed ramps, custom SFX transitions, and filmic LUT color grading.",
+        img: "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1000&q=80",
+        tag: "VIDEO EDIT",
+        link: "https://instagram.com/ha_feez.x"
+      },
+      {
+        id: 5,
+        title: "URBAN MOODY RETOUCH",
+        category: "photo",
+        year: "2026",
+        desc: "Editorial night portrait manipulation with atmospheric rain and neon reflections.",
+        img: "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1000&q=80",
+        tag: "PHOTO EDIT",
+        link: "https://instagram.com/ha_feez.x"
+      }
+    ];
+
+    let worksData = JSON.parse(localStorage.getItem('hafeez_sabith_works_v2')) || defaultWorks;
+    let activeFilter = 'all';
+
+    // =========================================================================
+    // 1. INTRO CURTAIN ANIMATION
+    // =========================================================================
+    (function runIntro() {
+      const intro = document.getElementById('siteIntro');
+      const tl = gsap.timeline({
+        onComplete: () => {
+          intro.style.display = 'none';
+          if (window.aWavesInstance) window.aWavesInstance.isInteractive = true;
+          ScrollTrigger.refresh();
+        }
+      });
+      tl.from('.intro-bar', { scaleY: 0, transformOrigin: '50% 100%', duration: 0.45, stagger: 0.1, ease: 'power3.out' })
+        .from('.intro-cross', { scaleX: 0, transformOrigin: '0% 50%', duration: 0.35, ease: 'power3.inOut' }, '-=0.15')
+        .to('.site-intro__logo', { scale: 0.7, opacity: 0, duration: 0.35, ease: 'power2.in' }, '+=0.15')
+        .to('.site-intro__border--top', { scaleY: 0, duration: 0.45, ease: 'power4.inOut' }, '-=0.1')
+        .to('.site-intro__border--left, .site-intro__border--right', { scaleX: 0, duration: 0.45, ease: 'power4.inOut' }, '<')
+        .to(intro, { opacity: 0, duration: 0.35, ease: 'power2.out' }, '-=0.25');
+    })();
+
+    // =========================================================================
+    // 2. HEADER CLOCK, CONSOLE & MOOD BOT
+    // =========================================================================
+    function updateClock() {
+      const d = new Date();
+      document.getElementById('clockDisplay').textContent =
+        [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    const consoleLines = [
+      '[SYS] HAFEEZ CREATIVE ENGINE // ONLINE',
+      '> SKILLS: WEB DESIGNER // APP DEV // PHOTO & VIDEO EDITOR',
+      '> INSTA: @ha_feez.x // MAIL: hafeezafihafeez@gmail.com'
+    ];
+    let cIdx = 0;
+    const consoleEl = document.getElementById('liveConsole');
+    function typeConsole() {
+      const text = consoleLines[cIdx];
+      let ch = 0;
+      const timer = setInterval(() => {
+        ch++;
+        consoleEl.innerHTML = `${text.slice(0, ch)}<span class="sb-console__caret"></span>`;
+        if (ch >= text.length) {
+          clearInterval(timer);
+          cIdx = (cIdx + 1) % consoleLines.length;
+          setTimeout(typeConsole, 2400);
+        }
+      }, 28);
+    }
+    typeConsole();
+
+    const statusBot = document.getElementById('statusBot');
+    let botMood = 0;
+    statusBot.addEventListener('click', () => {
+      botMood = (botMood + 1) % 3;
+      statusBot.classList.toggle('is-happy', botMood === 1);
+      statusBot.classList.toggle('is-sleeping', botMood === 2);
+    });
+    window.addEventListener('mousemove', (e) => {
+      const pupils = document.querySelectorAll('.js-pupil');
+      const dx = Math.max(-3, Math.min(3, (e.clientX / window.innerWidth - 0.5) * 6));
+      const dy = Math.max(-3, Math.min(3, (e.clientY / window.innerHeight - 0.5) * 6));
+      pupils.forEach(p => {
+        p.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+      });
+    });
+
+    function toggleContrast() {
+      document.documentElement.classList.toggle('theme-contrasted');
+    }
+
+    // =========================================================================
+    // 3. PERLIN NOISE INTERACTIVE SVG WAVES (AWaves from sabith.vercel.app)
+    // =========================================================================
+    class PerlinNoise {
+      constructor(seed = Math.random()) {
+        this.grad3 = [[1,1],[-1,1],[1,-1],[-1,-1],[1,0],[-1,0],[1,0],[-1,0],[0,1],[0,-1],[0,1],[0,-1]];
+        this.p = [151,160,137,91,90,15,131,13,201,95,96,53,194,233,7,225,140,36,103,30,69,142,8,99,37,240,21,10,23,190,6,148,247,120,234,75,0,26,197,62,94,252,219,203,117,35,11,32,57,177,33,88,237,149,56,87,174,20,125,136,171,168,68,175,74,165,71,134,139,48,27,166,77,146,158,231,83,111,229,122,60,211,133,230,220,105,92,41,55,46,245,40,244,102,143,54,65,25,63,161,1,216,80,73,209,76,132,187,208,89,18,169,200,196,135,130,116,188,159,86,164,100,109,198,173,186,3,64,52,217,226,250,124,123,5,202,38,147,118,126,255,82,85,212,207,206,59,227,47,16,58,17,182,189,28,42,223,183,170,213,119,248,152,2,44,154,163,70,221,153,101,155,167,43,172,9,129,22,39,253,19,98,108,110,79,113,224,232,178,185,112,104,218,246,97,228,251,34,242,193,238,210,144,12,191,179,162,241,81,51,145,235,249,14,239,107,49,192,214,31,181,199,106,157,184,84,204,176,115,121,50,45,127,4,150,254,138,236,205,93,222,114,67,29,24,72,243,141,128,195,78,66,215,61,156,180];
+        this.perm = new Array(512);
+        this.gradP = new Array(512);
+        const s = Math.floor(seed * 65536) & 255;
+        for (let i = 0; i < 256; i++) {
+          const v = this.p[i] ^ s;
+          this.perm[i] = this.perm[i + 256] = v;
+          this.gradP[i] = this.gradP[i + 256] = this.grad3[v % 12];
+        }
+      }
+      fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+      lerp(a, b, t) { return (1 - t) * a + t * b; }
+      dot2(g, x, y) { return g[0] * x + g[1] * y; }
+      perlin2(x, y) {
+        let X = Math.floor(x), Y = Math.floor(y);
+        x -= X; y -= Y;
+        X &= 255; Y &= 255;
+        const n00 = this.dot2(this.gradP[X + this.perm[Y]], x, y);
+        const n01 = this.dot2(this.gradP[X + this.perm[Y + 1]], x, y - 1);
+        const n10 = this.dot2(this.gradP[X + 1 + this.perm[Y]], x - 1, y);
+        const n11 = this.dot2(this.gradP[X + 1 + this.perm[Y + 1]], x - 1, y - 1);
+        const u = this.fade(x);
+        return this.lerp(this.lerp(n00, n10, u), this.lerp(n01, n11, u), this.fade(y));
+      }
+    }
+
+    class AWavesController {
+      constructor(el, svg) {
+        this.el = el;
+        this.svg = svg;
+        this.noise = new PerlinNoise();
+        this.isInteractive = true;
+        this.mouse = { x: -10, y: 0, lx: 0, ly: 0, sx: 0, sy: 0, v: 0, vs: 0, a: 0, set: false };
+        this.lines = [];
+        this.paths = [];
+        this.setSize();
+        this.setLines();
+        window.addEventListener('resize', () => { this.setSize(); this.setLines(); });
+        window.addEventListener('mousemove', (e) => {
+          const r = this.el.getBoundingClientRect();
+          this.mouse.x = e.clientX - r.left;
+          this.mouse.y = e.clientY - r.top;
+          if (!this.mouse.set) {
+            this.mouse.sx = this.mouse.lx = this.mouse.x;
+            this.mouse.sy = this.mouse.ly = this.mouse.y;
+            this.mouse.set = true;
+          }
+        });
+        gsap.ticker.add((time) => this.tick(time * 1000));
+      }
+      setSize() {
+        this.width = this.el.clientWidth;
+        this.height = this.el.clientHeight;
+        this.svg.setAttribute('width', this.width);
+        this.svg.setAttribute('height', this.height);
+      }
+      setLines() {
+        this.paths.forEach(p => p.remove());
+        this.paths = [];
+        this.lines = [];
+        const gapX = 10, gapY = 26;
+        const cols = Math.ceil((this.width + 160) / gapX);
+        const rows = Math.ceil((this.height + 30) / gapY);
+        const startX = (this.width - gapX * cols) / 2;
+        const startY = (this.height - gapY * rows) / 2;
+        for (let c = 0; c <= cols; c++) {
+          const colPts = [];
+          for (let r = 0; r <= rows; r++) {
+            colPts.push({ x: startX + gapX * c, y: startY + gapY * r, wave: { x: 0, y: 0 }, cursor: { x: 0, y: 0, vx: 0, vy: 0 } });
+          }
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.classList.add('a__line');
+          this.svg.appendChild(path);
+          this.paths.push(path);
+          this.lines.push(colPts);
+        }
+      }
+      tick(time) {
+        const m = this.mouse;
+        m.sx += (m.x - m.sx) * 0.12;
+        m.sy += (m.y - m.sy) * 0.12;
+        const dx = m.x - m.lx, dy = m.y - m.ly;
+        m.v = Math.hypot(dx, dy);
+        m.vs += (Math.min(100, m.v) - m.vs) * 0.12;
+        m.lx = m.x; m.ly = m.y;
+        m.a = Math.atan2(dy, dx);
+
+        this.el.style.setProperty('--x', `${m.sx.toFixed(1)}px`);
+        this.el.style.setProperty('--y', `${m.sy.toFixed(1)}px`);
+        const fxOff = (m.sx / (this.width || 1) - 0.5) * 22;
+        const fyOff = (m.sy / (this.height || 1) - 0.5) * 16;
+        this.el.style.setProperty('--face-x', `${fxOff.toFixed(1)}px`);
+        this.el.style.setProperty('--face-y', `${fyOff.toFixed(1)}px`);
+
+        this.lines.forEach((col, ci) => {
+          let dStr = '';
+          col.forEach((pt, ri) => {
+            const n = this.noise.perlin2((pt.x + time * 0.0125) * 0.0022, (pt.y + time * 0.005) * 0.0018) * 12;
+            pt.wave.x = Math.cos(n) * 26;
+            pt.wave.y = Math.sin(n) * 14;
+            if (this.isInteractive) {
+              const rx = pt.x - m.sx, ry = pt.y - m.sy;
+              const dist = Math.hypot(rx, ry);
+              const radius = Math.max(160, m.vs * 1.4);
+              if (dist < radius) {
+                const s = 1 - dist / radius;
+                const f = Math.cos(dist * 0.002) * s;
+                pt.cursor.vx += Math.cos(m.a) * f * radius * m.vs * 0.00065;
+                pt.cursor.vy += Math.sin(m.a) * f * radius * m.vs * 0.00065;
+              }
+              pt.cursor.vx += (0 - pt.cursor.x) * 0.008;
+              pt.cursor.vy += (0 - pt.cursor.y) * 0.008;
+              pt.cursor.vx *= 0.91;
+              pt.cursor.vy *= 0.91;
+              pt.cursor.x = Math.max(-90, Math.min(90, pt.cursor.x + pt.cursor.vx * 2));
+              pt.cursor.y = Math.max(-90, Math.min(90, pt.cursor.y + pt.cursor.vy * 2));
+            }
+            const fx = pt.x + pt.wave.x + pt.cursor.x;
+            const fy = pt.y + pt.wave.y + pt.cursor.y;
+            dStr += (ri === 0 ? `M ${fx.toFixed(1)} ${fy.toFixed(1)} ` : `L ${fx.toFixed(1)} ${fy.toFixed(1)} `);
+          });
+          this.paths[ci].setAttribute('d', dStr);
+        });
+      }
+    }
+    window.aWavesInstance = new AWavesController(document.getElementById('aWaves'), document.getElementById('wavesSvg'));
+
+    // =========================================================================
+    // 4. HERO 4-WAY CHARACTER HOVER & BINARY GLITCH
+    // =========================================================================
+    function bindKineticChars() {
+      document.querySelectorAll('.char').forEach(el => {
+        el.addEventListener('mouseenter', (e) => {
+          const r = el.getBoundingClientRect();
+          const dTop = e.clientY - r.top, dBot = r.bottom - e.clientY;
+          const dLeft = e.clientX - r.left, dRight = r.right - e.clientX;
+          const min = Math.min(dTop, dBot, dLeft, dRight);
+          el.classList.remove('to-top', 'to-bottom', 'to-left', 'to-right');
+          void el.offsetWidth;
+          if (min === dTop) el.classList.add('to-top');
+          else if (min === dBot) el.classList.add('to-bottom');
+          else if (min === dLeft) el.classList.add('to-left');
+          else el.classList.add('to-right');
+        });
+        el.addEventListener('animationend', () => el.classList.remove('to-top', 'to-bottom', 'to-left', 'to-right'));
+      });
+    }
+    bindKineticChars();
+
+    // =========================================================================
+    // 5. ABOUT SECTION 3D PERSPECTIVE SVG GRID + SKILL PARTICLE BURST
+    // =========================================================================
+    (function initAboutSection() {
+      const sec = document.getElementById('about');
+      const card = document.getElementById('aboutCard');
+      const pathEl = document.getElementById('aboutGridPath');
+      const canvas = document.getElementById('aboutBurstCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function drawGrid(offsetY = 0) {
+        const w = sec.clientWidth, h = sec.clientHeight;
+        const iw = card.clientWidth, ih = card.clientHeight;
+        const sx = (w - iw) / 2;
+        const sy = (h - ih) / 2 + offsetY;
+        const cols = window.innerWidth > 767 ? 10 : 6;
+        const depthSteps = 4;
+        let d = '';
+        const ow = w / cols, oh = h / cols, cw = iw / cols, ch = ih / cols;
+
+        for (let i = 0; i <= cols; i++) {
+          d += `M ${ow * i} 0 L ${sx + cw * i} ${sy} `;
+          d += `M ${ow * i} ${h} L ${sx + cw * i} ${sy + ih} `;
+          d += `M 0 ${oh * i} L ${sx} ${sy + ch * i} `;
+          d += `M ${w} ${oh * i} L ${sx + iw} ${sy + ch * i} `;
+        }
+        for (let s = 1; s < depthSteps; s++) {
+          const p = 1 - Math.pow(1 - s / depthSteps, 2);
+          const x1 = sx * p, y1 = sy * p;
+          const x2 = w - (w - (sx + iw)) * p, y2 = h - (h - (sy + ih)) * p;
+          d += `M ${x1} ${y1} L ${x2} ${y1} L ${x2} ${y2} L ${x1} ${y2} Z `;
+        }
+        pathEl.setAttribute('d', d);
+      }
+
+      function resizeBurst() {
+        canvas.width = sec.clientWidth;
+        canvas.height = sec.clientHeight;
+        drawGrid();
+      }
+      window.addEventListener('resize', resizeBurst);
+      resizeBurst();
+
+      ScrollTrigger.create({
+        trigger: sec,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+        onUpdate: (self) => {
+          const offsetY = (window.innerWidth > 767 ? 120 : 60) * (self.progress * 2 - 1);
+          sec.style.setProperty('--offset-y', `${offsetY.toFixed(1)}px`);
+          drawGrid(offsetY);
+        }
+      });
+
+      document.querySelectorAll('.js-skill-tile').forEach(tile => {
+        tile.addEventListener('mouseenter', () => {
+          const sr = sec.getBoundingClientRect(), tr = tile.getBoundingClientRect();
+          const cx = tr.left + tr.width / 2 - sr.left;
+          const cy = tr.top + tr.height / 2 - sr.top;
+          for (let i = 0; i < 8; i++) {
+            particles.push({
+              x: cx, y: cy,
+              vx: (Math.random() - 0.5) * 9,
+              vy: Math.random() * -8 - 4,
+              r: 0, vr: (Math.random() - 0.5) * 14,
+              size: 14 + Math.random() * 10
+            });
+          }
+        });
+      });
+
+      gsap.ticker.add(() => {
+        if (!particles.length) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-secondary');
+        particles = particles.filter(p => p.y < canvas.height + 40);
+        particles.forEach(p => {
+          p.vy += 0.42; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r * Math.PI / 180);
+          ctx.beginPath();
+          // 4-point star burst
+          const s = p.size / 2;
+          ctx.moveTo(0, -s); ctx.lineTo(s * 0.25, -s * 0.25);
+          ctx.lineTo(s, 0); ctx.lineTo(s * 0.25, s * 0.25);
+          ctx.lineTo(0, s); ctx.lineTo(-s * 0.25, s * 0.25);
+          ctx.lineTo(-s, 0); ctx.lineTo(-s * 0.25, -s * 0.25);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        });
+      });
+    })();
+
+    // =========================================================================
+    // 6. S-WORK SCROLL-ZOOMING CAPSULE TUNNEL (EXACT SABITH ENGINE!)
+    // =========================================================================
+    class SWorkTunnel {
+      constructor() {
+        this.el = document.getElementById('work');
+        this.inner = document.getElementById('workInner');
+        this.ruler = document.getElementById('workRuler');
+        this.scene = document.getElementById('workScene');
+        this.canvas = document.getElementById('workDotsCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.maskEl = document.getElementById('workMask');
+        this.maskSvg = document.getElementById('workMaskSvg');
+        this.pathOuter = document.getElementById('maskPathOuter');
+        this.pathInner = document.getElementById('maskPathInner');
+        this.pathLines = document.getElementById('maskPathLines');
+        this.hint = document.getElementById('workHint');
+
+        this.state = 0;
+        this.pointsProgress = 0;
+        this.animationProgress = 0;
+        this.letters = [];
+        this.points = [];
+        this.cardEls = [];
+        this.tl = null;
+
+        this.rebuild();
+        window.addEventListener('resize', () => this.rebuild());
+        gsap.ticker.add(() => this.tick());
+      }
+
+      rebuild() {
+        const w = this.inner.clientWidth || window.innerWidth;
+        const h = this.inner.clientHeight || window.innerHeight;
+        this.w = w;
+        this.h = h;
+        this.canvas.width = w;
+        this.canvas.height = h;
+        this.speed = Math.hypot(w, h) * 3.8;
+
+        this.el.style.setProperty('--height', `${Math.max(320, worksData.length * 68)}vh`);
+
+        this.buildMask(w, h);
+        this.buildPoints(w, h);
+        this.buildScene();
+        this.buildTimeline();
+      }
+
+      buildMask(w, h) {
+        this.maskSvg.setAttribute('width', w);
+        this.maskSvg.setAttribute('height', h);
+        const rr = this.ruler.getBoundingClientRect();
+        const ir = this.inner.getBoundingClientRect();
+        const rw = rr.width, rh = rr.height;
+        const rx = rr.left - ir.left, ry = rr.top - ir.top;
+        const outerRect = `M -2 -2 L ${w + 4} -2 L ${w + 4} ${h + 4} L -2 ${h + 4} Z`;
+
+        let c = rw / 2;
+        this.maxScale = Math.max(2.5, (Math.max(w, h) / c) * 1.15);
+
+        const pillOuter = `M ${rx} ${ry + c} A ${c} ${c} 0 0 1 ${rx + rw} ${ry + c} L ${rx + rw} ${ry + rh - c} A ${c} ${c} 0 0 1 ${rx} ${ry + rh - c} Z`;
+        this.pathOuter.setAttribute('d', `${outerRect} ${pillOuter}`);
+
+        const pad = w > 767 ? 14 : 8;
+        const ix = rx + pad, iy = ry + pad, iw = rw - pad * 2, ih = rh - pad * 2;
+        const ic = iw / 2;
+        const pillInner = `M ${ix} ${iy + ic} A ${ic} ${ic} 0 0 1 ${ix + iw} ${iy + ic} L ${ix + iw} ${iy + ih - ic} A ${ic} ${ic} 0 0 1 ${ix} ${iy + ih - ic} Z`;
+        this.pathInner.setAttribute('d', `${outerRect} ${pillInner}`);
+
+        // Architectural wireframe grid clipped by outer pill evenodd
+        const cols = w > 767 ? 12 : 8;
+        const stepX = w / cols, stepY = h * 0.1;
+        let gridD = '';
+        for (let i = 1; i < cols; i++) gridD += `M ${stepX * i} 0 L ${stepX * i} ${h} `;
+        for (let j = 0; j <= Math.ceil(h / stepY); j++) gridD += `M 0 ${stepY * j} L ${w} ${stepY * j} `;
+        this.pathLines.setAttribute('d', gridD);
+        this.pathLines.style.clipPath = `path(evenodd, '${outerRect} ${pillOuter}')`;
+      }
+
+      buildPoints(w, h) {
+        this.points = [];
+        const gap = 26;
+        const cols = Math.ceil((w * 1.2) / gap);
+        const rows = Math.ceil((h * 1.2) / gap);
+        const sx = (w - cols * gap) * 0.5, sy = (h - rows * gap) * 0.5;
+        const cx = w * 0.5, cy = h * 0.5;
+        for (let a = 0; a < cols; a++) {
+          for (let b = 0; b < rows; b++) {
+            const x = a * gap + sx, y = b * gap + sy;
+            this.points.push({ x, y, dx: cx - x, dy: cy - y, flowX: 0 });
+          }
+        }
+      }
+
+      buildScene() {
+        this.scene.innerHTML = '';
+        this.letters = [];
+        this.cardEls = [];
+
+        const ir = this.inner.getBoundingClientRect();
+        const refLetters = document.querySelectorAll('.js-measure-letter');
+        refLetters.forEach((ref, rowIdx) => {
+          const rect = ref.getBoundingClientRect();
+          const lw = rect.width || 90;
+          const total = Math.max(4, Math.round((this.w / lw) * 0.65) + 2);
+          const ghosts = [];
+          for (let i = 0; i < total; i++) {
+            const sp = document.createElement('span');
+            sp.className = 's-work__scene__letter';
+            sp.textContent = ref.textContent;
+            sp.dataset.letter = ref.textContent;
+            sp.style.top = (rect.top - ir.top) + 'px';
+            sp.style.left = (rect.left - ir.left) + 'px';
+            sp.style.zIndex = String((rowIdx + i) % 5 === 0 ? 4 : 2);
+            sp.style.setProperty('--iy', String(((rowIdx + 1) / (refLetters.length + 1) - 0.5) * 2));
+            this.scene.appendChild(sp);
+            ghosts.push(sp);
+          }
+          this.letters.push({ freq: 1 + rowIdx * 0.18, total, ghosts });
+        });
+
+        worksData.forEach((item, idx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 's-work__card-wrap';
+          wrap.style.setProperty('--size', String(0.78 + (idx % 3) * 0.1));
+          wrap.style.setProperty('--y', String((idx % 2 === 0 ? -1 : 1) * (0.35 + (idx % 3) * 0.15)));
+          wrap.style.setProperty('--progress', '1');
+          wrap.innerHTML = `
+            <div class="a-work-card">
+              <div class="a-work-card__inner">
+                <img class="a-work-card__img" src="${item.img}" alt="${item.title}" loading="lazy" />
+                <h3 class="a-work-card__title">${item.title}</h3>
+                <p class="a-work-card__desc">${item.desc}</p>
+                <div class="a-work-card__meta">
+                  <span>#0${idx + 1} // ${item.tag}</span>
+                  <span>CLICK TO PREVIEW &rarr;</span>
+                </div>
+              </div>
+            </div>
+          `;
+          wrap.onclick = () => openPreview(item.img, item.title, item.desc, item.tag, item.link);
+          this.scene.appendChild(wrap);
+          this.cardEls.push(wrap);
+        });
+      }
+
+      buildTimeline() {
+        if (this.tl) this.tl.kill();
+        const cards = this.cardEls;
+        this.tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: this.el,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1,
+            onUpdate: (self) => {
+              this.el.style.setProperty('--scroll-progress', String(self.progress));
+              this.scene.style.setProperty('--state', String(this.state));
+              this.hint.style.opacity = self.progress > 0.08 ? '0' : '1';
+            }
+          }
+        });
+
+        this.tl
+          .fromTo(this.maskEl, { scale: 1 }, { scale: this.maxScale, duration: 0.75, ease: 'power4.in' }, 0)
+          .fromTo(this.scene, { scale: 0.82 }, { scale: 1, duration: 0.75, ease: 'power3.in' }, 0)
+          .fromTo(this.inner, { clipPath: 'inset(0 1rem)' }, { clipPath: 'inset(0 0rem)', duration: 0.75, ease: 'power3.in' }, 0)
+          .fromTo(this, { pointsProgress: 0 }, { pointsProgress: 1, duration: 1, ease: 'power4.inOut' }, 0)
+          .fromTo(this, { state: 0 }, { state: 1, duration: 0.75, ease: 'power4.in' }, 0)
+          .fromTo(cards, { '--progress': 1 }, { '--progress': -1, ease: 'slow(0.15, 0.6)', stagger: 0.32, duration: 1.4 }, 0.75)
+          .fromTo(this, { animationProgress: 0 }, { animationProgress: 8000, duration: Math.max(2.2, cards.length * 0.45), ease: 'none' }, 0.65)
+          .fromTo(this, { state: 1 }, { state: 0, duration: 0.75, ease: 'power4.inOut', immediateRender: false }, '-=0.85')
+          .fromTo(this.maskEl, { scale: this.maxScale }, { scale: 1, duration: 0.75, ease: 'power4.inOut', immediateRender: false }, '-=0.85')
+          .fromTo(this.scene, { scale: 1 }, { scale: 0.82, duration: 0.75, ease: 'power3.inOut', immediateRender: false }, '-=0.85')
+          .fromTo(this.inner, { clipPath: 'inset(0 0rem)' }, { clipPath: 'inset(0 1rem)', duration: 0.75, ease: 'power3.inOut', immediateRender: false }, '-=0.85')
+          .fromTo(this, { pointsProgress: 1 }, { pointsProgress: 0, duration: 0.9, ease: 'power4.inOut' }, '-=0.9');
+      }
+
+      tick() {
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.w, this.h);
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-primary');
+        const flow = (this.animationProgress * -0.06) % 26;
+        const p = this.pointsProgress;
+        for (let i = 0; i < this.points.length; i++) {
+          const pt = this.points[i];
+          const px = pt.x + pt.dx * (1 - p) * 0.22 + flow;
+          const py = pt.y + pt.dy * (1 - p) * 0.22;
+          ctx.fillRect(px, py, 1.5, 1.5);
+        }
+
+        const prog = this.animationProgress;
+        this.letters.forEach(row => {
+          const l = this.speed * row.freq;
+          row.ghosts.forEach((g, idx) => {
+            const v = ((prog % l) / l + idx / row.total) % 1 / 0.7 - 0.15;
+            g.style.setProperty('--progress', String(v));
+          });
+        });
+      }
+    }
+    const workTunnel = new SWorkTunnel();
+
+    // =========================================================================
+    // 7. S-MY-WAY: SUNBURST RAYS + 3D FLYING DRAGGABLE OBJECTS
+    // =========================================================================
+    (function initMyWay() {
+      const sec = document.getElementById('myWaySection');
+      const path = document.getElementById('myWayPath');
+      const smiley = document.getElementById('myWaySmiley');
+      const objsWrap = document.getElementById('myWayObjects');
+      const crawl = document.getElementById('myWayCrawl');
+
+      function drawRays() {
+        const sr = sec.getBoundingClientRect();
+        const smr = smiley.getBoundingClientRect();
+        const cx = smr.left - sr.left + smr.width / 2;
+        const cy = smr.top - sr.top + smr.height / 2;
+        const w = sr.width, h = sr.height;
+        const n = window.innerWidth > 767 ? 12 : 8;
+        let d = '';
+        for (let i = 0; i <= n; i++) {
+          d += `M ${(w / n) * i} 0 L ${cx} ${cy} `;
+          d += `M ${(w / n) * i} ${h} L ${cx} ${cy} `;
+          d += `M 0 ${(h / n) * i} L ${cx} ${cy} `;
+          d += `M ${w} ${(h / n) * i} L ${cx} ${cy} `;
+        }
+        path.setAttribute('d', d);
+      }
+      window.addEventListener('resize', drawRays);
+      setTimeout(drawRays, 100);
+
+      ScrollTrigger.create({
+        trigger: sec,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+        onUpdate: (self) => {
+          const rot = 60 - self.progress * 45;
+          crawl.style.transform = `rotateX(${rot}deg) scale(${0.85 + self.progress * 0.35})`;
+        }
+      });
+
+      const flyers = [];
+      let dragged = null;
+      let mx = 0, my = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        const r = sec.getBoundingClientRect();
+        mx = e.clientX - r.left - r.width / 2;
+        my = e.clientY - r.top - r.height * 0.42;
+      });
+      window.addEventListener('mouseup', () => {
+        if (dragged) { dragged.dragging = false; dragged = null; }
+      });
+
+      function spawnFlyers() {
+        objsWrap.innerHTML = '';
+        flyers.length = 0;
+        worksData.slice(0, 5).forEach((item, idx) => {
+          const el = document.createElement('div');
+          el.className = 'a-object';
+          el.innerHTML = `<img src="${item.img}" alt="${item.title}" /><div class="a-object__cap">${item.title}</div>`;
+          const obj = {
+            el,
+            x: (Math.random() - 0.5) * 260,
+            y: (Math.random() - 0.5) * 140,
+            z: -1800 - idx * 420,
+            vx: (idx % 2 ? 1 : -1) * (0.9 + Math.random() * 1.1),
+            vy: (idx % 3 ? -0.6 : 0.7) * (0.6 + Math.random()),
+            vz: 14 + Math.random() * 6,
+            rx: Math.random() * 40, ry: Math.random() * 40, rz: (Math.random() - 0.5) * 14,
+            s: 0.2,
+            dragging: false
+          };
+          el.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            obj.dragging = true;
+            dragged = obj;
+          });
+          objsWrap.appendChild(el);
+          flyers.push(obj);
+        });
+      }
+      spawnFlyers();
+      window.respawnMyWay = spawnFlyers;
+
+      gsap.ticker.add(() => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+        flyers.forEach(o => {
+          if (o.dragging) {
+            o.x += (mx - o.x) * 0.18;
+            o.y += (my - o.y) * 0.18;
+            o.z += (120 - o.z) * 0.18;
+            o.rx *= 0.85; o.ry *= 0.85;
+            o.s += (1 - o.s) * 0.2;
+          } else {
+            o.z += o.vz;
+            o.x += o.vx;
+            o.y += o.vy;
+            o.rx += 0.25;
+            o.ry += 0.3;
+            o.s = Math.min(1, Math.max(0.15, (o.z + 2400) / 2200));
+            if (o.z > 700) {
+              o.z = -2200;
+              o.x = (Math.random() - 0.5) * 160;
+              o.y = (Math.random() - 0.5) * 100;
+              o.s = 0.15;
+            }
+          }
+          o.el.style.setProperty('--x', `${o.x.toFixed(1)}px`);
+          o.el.style.setProperty('--y', `${o.y.toFixed(1)}px`);
+          o.el.style.setProperty('--z', `${o.z.toFixed(1)}px`);
+          o.el.style.setProperty('--rx', o.rx.toFixed(1));
+          o.el.style.setProperty('--ry', o.ry.toFixed(1));
+          o.el.style.setProperty('--rz', o.rz.toFixed(1));
+          o.el.style.setProperty('--s', o.s.toFixed(3));
+        });
+      });
+    })();
+
+    // =========================================================================
+    // 8. S-CTA: WARPING COORDINATE GRID + RADIAL SHOCKWAVE
+    // =========================================================================
+    (function initCtaGrid() {
+      const sec = document.getElementById('contact');
+      const pathEl = document.getElementById('ctaGridPath');
+      const hoverEl = document.getElementById('ctaHover');
+      let points = [], cols = 12, rows = 8;
+      let waveOp = 0, waveProgress = 0, waveSpeed = 14, waveStrength = 1.2, hovered = false;
+
+      function buildGrid() {
+        const w = sec.clientWidth, h = sec.clientHeight;
+        cols = window.innerWidth > 767 ? 12 : 8;
+        rows = 8;
+        const gx = w / cols, gy = h / rows;
+        const cx = w / 2, cy = h / 2;
+        points = [];
+        for (let c = 0; c <= cols; c++) {
+          const col = [];
+          for (let r = 0; r <= rows; r++) {
+            const x = gx * c, y = gy * r;
+            const dx = x - cx, dy = y - cy;
+            const dist = Math.hypot(dx, dy) || 1;
+            const ang = Math.atan2(dy, dx);
+            col.push({ x, y, dist, ox: Math.cos(ang) * 45, oy: Math.sin(ang) * 45, wx: 0, wy: 0, vx: 0, vy: 0 });
+          }
+          points.push(col);
+        }
+      }
+      window.addEventListener('resize', buildGrid);
+      buildGrid();
+
+      setInterval(() => {
+        if (!hovered) { waveProgress = 0; waveStrength = 1.2; waveSpeed = 12; }
+      }, 3200);
+
+      hoverEl.addEventListener('mouseenter', () => {
+        hovered = true;
+        waveProgress = 0;
+        waveStrength = 3.2;
+        waveSpeed = 24;
+        gsap.to({ v: waveOp }, { v: 1, duration: 0.7, ease: 'expo.out', onUpdate: function() { waveOp = this.targets()[0].v; } });
+      });
+      hoverEl.addEventListener('mouseleave', () => {
+        hovered = false;
+        gsap.to({ v: waveOp }, { v: 0, duration: 0.6, ease: 'expo.out', onUpdate: function() { waveOp = this.targets()[0].v; } });
+      });
+
+      gsap.ticker.add(() => {
+        const r = sec.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight || !points.length) return;
+        waveProgress += waveSpeed;
+        let d = '';
+        points.forEach(col => {
+          col.forEach((pt, ri) => {
+            const diff = Math.abs(pt.dist - waveProgress);
+            if (diff < 40) {
+              const force = (1 - diff / 40) * waveStrength * 1.4;
+              const ang = Math.atan2(pt.oy, pt.ox);
+              pt.vx += Math.cos(ang) * force;
+              pt.vy += Math.sin(ang) * force;
+            }
+            pt.vx += (0 - pt.wx) * 0.04;
+            pt.vy += (0 - pt.wy) * 0.04;
+            pt.vx *= 0.88; pt.vy *= 0.88;
+            pt.wx += pt.vx; pt.wy += pt.vy;
+            const px = pt.x + pt.wx + pt.ox * waveOp;
+            const py = pt.y + pt.wy + pt.oy * waveOp;
+            d += (ri === 0 ? `M ${px.toFixed(1)} ${py.toFixed(1)} ` : `L ${px.toFixed(1)} ${py.toFixed(1)} `);
+          });
+        });
+        for (let rIdx = 0; rIdx <= rows; rIdx++) {
+          points.forEach((col, ci) => {
+            const pt = col[rIdx];
+            const px = pt.x + pt.wx + pt.ox * waveOp;
+            const py = pt.y + pt.wy + pt.oy * waveOp;
+            d += (ci === 0 ? `M ${px.toFixed(1)} ${py.toFixed(1)} ` : `L ${px.toFixed(1)} ${py.toFixed(1)} `);
+          });
+        }
+        pathEl.setAttribute('d', d);
+      });
+    })();
+
+    // =========================================================================
+    // 9. ARCHIVE RENDERING, ADMIN PANEL (PASS: 974449), PROFILE & INBOX
+    // =========================================================================
+    const ADMIN_PASSCODE = '974449';
+    const PROFILE_KEY = 'hafeez_profile_v1';
+    const INBOX_KEY = 'hafeez_inquiries_v1';
+
+    const defaultProfile = {
+      name: 'HAFEEZ',
+      status: '● AVAILABLE FOR FREELANCE & CREATIVE COLLABS',
+      subtitle: 'WEB DESIGNER • APP DEVELOPER • EDITOR',
+      email: 'hafeezafihafeez@gmail.com',
+      insta: 'ha_feez.x',
+      bio1: "I'm <strong>Hafeez</strong> — a creative <em>Web Designer</em>, <em>App Developer</em>, and <em>Photo &amp; Video Editor</em> crafting bold digital products and high-voltage visual stories.",
+      bio2: "From kinetic web experiences and high-speed mobile applications to cinematic color grades, viral reels, and editorial photo retouching — every pixel and frame is engineered for impact.",
+      heroFace: 'hafeez-portrait.png'
+    };
+
+    let profileData = Object.assign({}, defaultProfile, JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}'));
+    if (!profileData.heroFace || profileData.heroFace === 'profile-sketch.png') {
+      profileData.heroFace = 'hafeez-portrait.png';
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profileData));
+    }
+    let inquiriesData = JSON.parse(localStorage.getItem(INBOX_KEY) || '[]');
+
+    function isAdminUnlocked() {
+      return sessionStorage.getItem('hafeez_admin_unlocked') === '1';
+    }
+
+    function updateAdminUIState() {
+      const unlocked = isAdminUnlocked();
+      const hdrBtn = document.getElementById('headerAdminBtn');
+      const hdrTxt = document.getElementById('headerAdminText');
+      const archTxt = document.getElementById('archiveAdminText');
+      if (hdrTxt) hdrTxt.textContent = unlocked ? 'Panel' : 'Admin';
+      if (hdrBtn) hdrBtn.title = unlocked ? 'Open Admin Panel (Unlocked)' : 'Admin Login (Passcode Required)';
+      if (archTxt) archTxt.textContent = unlocked ? 'Manage in Admin Panel' : 'Open Admin Panel';
+    }
+
+    function applyProfile() {
+      // Hero kinetic letters
+      const wrap = document.getElementById('heroLettersWrap');
+      if (wrap) {
+        const chars = (profileData.name || 'HAFEEZ').toUpperCase().split('');
+        wrap.innerHTML = chars.map(ch =>
+          ch === ' '
+            ? '<span style="display:inline-block;width:0.28em;"></span>'
+            : `<span class="char" data-letter="${ch}"><span class="char__inner" data-letter="${ch}">${ch}</span></span>`
+        ).join('');
+        bindKineticChars();
+      }
+      const avail = document.getElementById('heroAvailability');
+      if (avail) avail.textContent = profileData.status;
+      const sub = document.getElementById('heroSubtitle');
+      if (sub) sub.textContent = profileData.subtitle;
+      const bio1 = document.getElementById('aboutBio1');
+      if (bio1) bio1.innerHTML = profileData.bio1;
+      const bio2 = document.getElementById('aboutBio2');
+      if (bio2) bio2.innerHTML = profileData.bio2;
+      const faceImg = document.getElementById('heroFaceImg');
+      if (faceImg) faceImg.src = profileData.heroFace || 'hafeez-portrait.png';
+
+      const cleanInsta = (profileData.insta || 'ha_feez.x').replace(/^@/, '');
+      document.querySelectorAll('.js-email-link').forEach(a => { a.href = `mailto:${profileData.email}`; a.textContent = profileData.email; });
+      document.querySelectorAll('.js-email-btn').forEach(a => { a.href = `mailto:${profileData.email}`; });
+      document.querySelectorAll('.js-email-href').forEach(a => { a.href = `mailto:${profileData.email}`; });
+      document.querySelectorAll('.js-email-text').forEach(s => { s.textContent = profileData.email; });
+      document.querySelectorAll('.js-insta-link').forEach(a => { a.href = `https://instagram.com/${cleanInsta}`; a.textContent = `@${cleanInsta}`; });
+      document.querySelectorAll('.js-insta-btn, .js-insta-href').forEach(a => { a.href = `https://instagram.com/${cleanInsta}`; });
+      document.querySelectorAll('.js-insta-text').forEach(s => { s.textContent = `@${cleanInsta}`; });
+      const footBrand = document.getElementById('footerBrandText');
+      if (footBrand) footBrand.textContent = `© 2026 ${(profileData.name || 'HAFEEZ').toUpperCase()} • WEB DESIGNER • APP DEV • EDITOR`;
+    }
+
+    function renderArchive() {
+      const container = document.getElementById('archiveRows');
+      const items = activeFilter === 'all' ? worksData : worksData.filter(w => w.category === activeFilter);
+      const unlocked = isAdminUnlocked();
+      container.innerHTML = '';
+
+      if (!items.length) {
+        container.innerHTML = `<div style="padding:3rem;text-align:center;font:400 13px var(--font-mono);opacity:0.7;">No items in this category yet. Open the Admin Panel to add yours!</div>`;
+        return;
+      }
+
+      items.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'work-row';
+        row.onclick = () => openPreview(item.img, item.title, item.desc, item.tag, item.link);
+        const adminBtns = unlocked
+          ? `<button class="work-row__del" style="border-color:currentColor;" title="Edit in Admin" onclick="quickEditWork(event, ${item.id})">EDIT</button>
+             <button class="work-row__del" title="Remove item" onclick="deleteWork(event, ${item.id})">DEL</button>`
+          : '';
+        row.innerHTML = `
+          <div class="work-row__left">
+            <span style="font:700 12px var(--font-mono);opacity:0.55;">[0${i + 1}]</span>
+            <img class="work-row__thumb" src="${item.img}" alt="${item.title}" loading="lazy" />
+            <div>
+              <h3 class="work-row__title">${item.title}</h3>
+              <p class="work-row__desc">${item.desc}</p>
+            </div>
+          </div>
+          <div class="work-row__right">
+            <span class="work-row__tag">${item.tag}</span>
+            <span style="opacity:0.6;">${item.year}</span>
+            ${adminBtns}
+            <span style="font-size:1.1rem;">&#8599;</span>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function filterWorks(cat, btn) {
+      activeFilter = cat;
+      document.querySelectorAll('.filter-tab:not(.js-admin-tab)').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderArchive();
+    }
+
+    // Optimize uploaded images so localStorage never fills up on large camera photos
+    function optimizeImageFile(file, maxDim = 1280) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w <= maxDim && h <= maxDim) { resolve(ev.target.result); return; }
+            const scale = Math.min(maxDim / w, maxDim / h);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(w * scale);
+            canvas.height = Math.round(h * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.onerror = () => resolve(ev.target.result);
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // --- Admin Gate & Session ---
+    function openAdminGate() {
+      if (isAdminUnlocked()) {
+        openAdminPanel();
+        return;
+      }
+      document.getElementById('adminAuthError').style.display = 'none';
+      const pinInput = document.getElementById('adminPinInput');
+      pinInput.value = '';
+      document.getElementById('adminAuthModal').classList.add('is-open');
+      setTimeout(() => pinInput.focus(), 60);
+    }
+
+    function closeAdminAuth() {
+      document.getElementById('adminAuthModal').classList.remove('is-open');
+    }
+
+    function verifyAdminPass(e) {
+      e.preventDefault();
+      const pinInput = document.getElementById('adminPinInput');
+      const val = (pinInput.value || '').trim();
+      if (val === ADMIN_PASSCODE) {
+        sessionStorage.setItem('hafeez_admin_unlocked', '1');
+        closeAdminAuth();
+        updateAdminUIState();
+        renderArchive();
+        openAdminPanel();
+      } else {
+        const box = document.getElementById('adminAuthBox');
+        document.getElementById('adminAuthError').style.display = 'block';
+        box.classList.remove('is-shaking');
+        void box.offsetWidth;
+        box.classList.add('is-shaking');
+        pinInput.value = '';
+        pinInput.focus();
+      }
+    }
+
+    function lockAdminSession() {
+      sessionStorage.removeItem('hafeez_admin_unlocked');
+      closeAdminPanel();
+      updateAdminUIState();
+      renderArchive();
+    }
+
+    function openAdminPanel() {
+      if (!isAdminUnlocked()) { openAdminGate(); return; }
+      populateAdminPanel();
+      document.getElementById('adminPanelModal').classList.add('is-open');
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('adminPanelModal').classList.remove('is-open');
+    }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll('.js-admin-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.admin-pane').forEach(p => p.classList.remove('is-active'));
+      const target = document.getElementById('adminPane-' + tab);
+      if (target) target.classList.add('is-active');
+    }
+
+    function populateAdminPanel() {
+      renderAdminWorksList();
+      renderAdminInboxAndStats();
+      document.getElementById('profName').value = profileData.name || 'HAFEEZ';
+      document.getElementById('profStatus').value = profileData.status || '';
+      document.getElementById('profSubtitle').value = profileData.subtitle || '';
+      document.getElementById('profEmail').value = profileData.email || '';
+      document.getElementById('profInsta').value = (profileData.insta || '').replace(/^@/, '');
+      document.getElementById('profBio1').value = profileData.bio1 || '';
+      document.getElementById('profBio2').value = profileData.bio2 || '';
+    }
+
+    // --- Admin Tab 1: Works CRUD ---
+    function renderAdminWorksList() {
+      document.getElementById('adminWorksTotal').textContent = worksData.length;
+      const list = document.getElementById('adminWorksList');
+      list.innerHTML = '';
+      if (!worksData.length) {
+        list.innerHTML = '<div style="padding:1rem;border:1px solid var(--color-secondary);font:400 11px var(--font-mono);">No works yet. Add one above!</div>';
+        return;
+      }
+      worksData.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'admin-item-row';
+        row.innerHTML = `
+          <div class="admin-item-row__info">
+            <img class="admin-item-row__thumb" src="${item.img}" alt="${item.title}" />
+            <div>
+              <div style="font:700 12px/1.2 var(--font-mono);">${item.title}</div>
+              <div style="font:400 10px/1.3 var(--font-mono);opacity:0.75;">${item.tag} &bull; ${item.year}</div>
+            </div>
+          </div>
+          <div class="admin-item-row__actions">
+            <button type="button" class="admin-mini-btn" onclick="moveWork(${idx}, -1)" ${idx === 0 ? 'disabled style="opacity:0.35;cursor:default;"' : ''}>&uarr;</button>
+            <button type="button" class="admin-mini-btn" onclick="moveWork(${idx}, 1)" ${idx === worksData.length - 1 ? 'disabled style="opacity:0.35;cursor:default;"' : ''}>&darr;</button>
+            <button type="button" class="admin-mini-btn" onclick="startEditWork(${item.id})">Edit</button>
+            <button type="button" class="admin-mini-btn admin-mini-btn--danger" onclick="deleteWork(event, ${item.id})">Del</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function syncWorksEverywhere() {
+      localStorage.setItem('hafeez_sabith_works_v2', JSON.stringify(worksData));
+      renderArchive();
+      renderAdminWorksList();
+      renderAdminInboxAndStats();
+      workTunnel.rebuild();
+      if (window.respawnMyWay) window.respawnMyWay();
+    }
+
+    function moveWork(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= worksData.length) return;
+      const tmp = worksData[idx];
+      worksData[idx] = worksData[target];
+      worksData[target] = tmp;
+      syncWorksEverywhere();
+    }
+
+    function startEditWork(id) {
+      const item = worksData.find(w => w.id === id);
+      if (!item) return;
+      document.getElementById('editWorkId').value = item.id;
+      document.getElementById('inCat').value = item.category || 'photo';
+      document.getElementById('inYear').value = item.year || '2026';
+      document.getElementById('inTitle').value = item.title;
+      document.getElementById('inDesc').value = item.desc;
+      document.getElementById('inUrl').value = item.img.startsWith('data:') ? '' : item.img;
+      document.getElementById('inLink').value = item.link === '#' ? '' : item.link;
+      document.getElementById('adminWorkFormTitle').textContent = `Editing: ${item.title}`;
+      document.getElementById('saveWorkBtn').textContent = 'Update Item';
+      document.getElementById('cancelEditBtn').style.display = 'inline-block';
+      document.getElementById('adminImgPreview').src = item.img;
+      document.getElementById('adminImgPreviewStrip').style.display = 'flex';
+      switchAdminTab('works', document.querySelector('.js-admin-tab'));
+    }
+
+    function quickEditWork(e, id) {
+      e.stopPropagation();
+      openAdminPanel();
+      startEditWork(id);
+    }
+
+    function resetWorkForm() {
+      document.getElementById('adminWorkForm').reset();
+      document.getElementById('editWorkId').value = '';
+      document.getElementById('inYear').value = '2026';
+      document.getElementById('adminWorkFormTitle').textContent = '+ Add New Photo / Web / App / Video';
+      document.getElementById('saveWorkBtn').textContent = 'Save & Animate';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      document.getElementById('adminImgPreviewStrip').style.display = 'none';
+    }
+
+    function previewAdminUploadUrl(val) {
+      const strip = document.getElementById('adminImgPreviewStrip');
+      if (val) {
+        document.getElementById('adminImgPreview').src = val;
+        strip.style.display = 'flex';
+      } else if (!document.getElementById('inFile').files.length) {
+        strip.style.display = 'none';
+      }
+    }
+
+    async function previewAdminUploadFile(input) {
+      if (input.files && input.files[0]) {
+        const dataUrl = await optimizeImageFile(input.files[0]);
+        document.getElementById('adminImgPreview').src = dataUrl;
+        document.getElementById('adminImgPreviewStrip').style.display = 'flex';
+      }
+    }
+
+    async function submitAdminWork(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editWorkId').value;
+      const cat = document.getElementById('inCat').value;
+      const year = document.getElementById('inYear').value.trim() || '2026';
+      const title = document.getElementById('inTitle').value.trim().toUpperCase();
+      const desc = document.getElementById('inDesc').value.trim();
+      const urlVal = document.getElementById('inUrl').value.trim();
+      const fileEl = document.getElementById('inFile');
+      const linkVal = document.getElementById('inLink').value.trim() || '#';
+      const tagMap = { photo: 'PHOTO EDIT', web: 'WEB DESIGN', app: 'APP DEV', video: 'VIDEO EDIT' };
+
+      let imgSrc = urlVal;
+      if (fileEl.files && fileEl.files[0]) {
+        imgSrc = await optimizeImageFile(fileEl.files[0]);
+      }
+
+      if (editId) {
+        const idx = worksData.findIndex(w => String(w.id) === String(editId));
+        if (idx !== -1) {
+          worksData[idx] = {
+            ...worksData[idx],
+            category: cat,
+            year,
+            title,
+            desc,
+            tag: tagMap[cat] || 'CUSTOM',
+            link: linkVal,
+            img: imgSrc || worksData[idx].img
+          };
+        }
+      } else {
+        worksData.unshift({
+          id: Date.now(),
+          title,
+          category: cat,
+          year,
+          desc,
+          img: imgSrc || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80',
+          tag: tagMap[cat] || 'CUSTOM',
+          link: linkVal
+        });
+      }
+
+      syncWorksEverywhere();
+      resetWorkForm();
+    }
+
+    function deleteWork(e, id) {
+      e.stopPropagation();
+      if (!isAdminUnlocked()) { openAdminGate(); return; }
+      worksData = worksData.filter(w => w.id !== id);
+      syncWorksEverywhere();
+    }
+
+    // --- Admin Tab 2: Profile & Hero ---
+    async function saveAdminProfile(e) {
+      e.preventDefault();
+      const faceInput = document.getElementById('profFaceFile');
+      if (faceInput.files && faceInput.files[0]) {
+        profileData.heroFace = await optimizeImageFile(faceInput.files[0], 1024);
+      }
+      profileData.name = document.getElementById('profName').value.trim().toUpperCase() || 'HAFEEZ';
+      profileData.status = document.getElementById('profStatus').value.trim();
+      profileData.subtitle = document.getElementById('profSubtitle').value.trim();
+      profileData.email = document.getElementById('profEmail').value.trim();
+      profileData.insta = document.getElementById('profInsta').value.trim().replace(/^@/, '');
+      profileData.bio1 = document.getElementById('profBio1').value;
+      profileData.bio2 = document.getElementById('profBio2').value;
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profileData));
+      applyProfile();
+      faceInput.value = '';
+      alert('Profile updated!');
+    }
+
+    function resetHeroFace() {
+      profileData.heroFace = 'hafeez-portrait.png';
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profileData));
+      applyProfile();
+    }
+
+    // --- Admin Tab 3: Stats & Inbox ---
+    function renderAdminInboxAndStats() {
+      const countBy = (c) => worksData.filter(w => w.category === c).length;
+      document.getElementById('adminInboxCount').textContent = inquiriesData.length;
+      document.getElementById('adminStatsGrid').innerHTML = `
+        <div class="admin-stat-card"><div class="admin-stat-card__val">${worksData.length}</div><div class="admin-stat-card__lbl">Total Works</div></div>
+        <div class="admin-stat-card"><div class="admin-stat-card__val">${countBy('photo')}</div><div class="admin-stat-card__lbl">Edit Photos</div></div>
+        <div class="admin-stat-card"><div class="admin-stat-card__val">${countBy('web')}</div><div class="admin-stat-card__lbl">Websites</div></div>
+        <div class="admin-stat-card"><div class="admin-stat-card__val">${countBy('app')}</div><div class="admin-stat-card__lbl">Apps</div></div>
+        <div class="admin-stat-card"><div class="admin-stat-card__val">${countBy('video')}</div><div class="admin-stat-card__lbl">Videos</div></div>
+        <div class="admin-stat-card"><div class="admin-stat-card__val">${inquiriesData.length}</div><div class="admin-stat-card__lbl">Inquiries</div></div>
+      `;
+
+      const list = document.getElementById('adminInboxList');
+      list.innerHTML = '';
+      if (!inquiriesData.length) {
+        list.innerHTML = '<div style="padding:1rem;border:1px solid var(--color-secondary);font:400 11px var(--font-mono);opacity:0.75;">No messages submitted through the contact form yet.</div>';
+        return;
+      }
+      inquiriesData.forEach(msg => {
+        const el = document.createElement('div');
+        el.className = 'admin-item-row';
+        el.innerHTML = `
+          <div style="flex:1;min-width:200px;">
+            <div style="font:700 12px/1.2 var(--font-mono);">${msg.name} <span style="opacity:0.6;font-weight:400;">(${msg.contact})</span></div>
+            <div style="font:400 11px/1.4 var(--font-mono);margin-top:0.25rem;">${msg.message}</div>
+            <div style="font:400 9px/1 var(--font-mono);opacity:0.55;margin-top:0.3rem;">${msg.date}</div>
+          </div>
+          <button type="button" class="admin-mini-btn admin-mini-btn--danger" onclick="deleteInquiry(${msg.id})">Del</button>
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    function deleteInquiry(id) {
+      inquiriesData = inquiriesData.filter(m => m.id !== id);
+      localStorage.setItem(INBOX_KEY, JSON.stringify(inquiriesData));
+      renderAdminInboxAndStats();
+    }
+
+    function clearInquiries() {
+      inquiriesData = [];
+      localStorage.setItem(INBOX_KEY, JSON.stringify(inquiriesData));
+      renderAdminInboxAndStats();
+    }
+
+    // --- Admin Tab 4: Backup & Reset ---
+    function exportPortfolioBackup() {
+      const payload = { works: worksData, profile: profileData, inquiries: inquiriesData, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hafeez-portfolio-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importPortfolioBackup(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.works)) worksData = parsed.works;
+          if (parsed.profile) profileData = Object.assign({}, defaultProfile, parsed.profile);
+          if (Array.isArray(parsed.inquiries)) inquiriesData = parsed.inquiries;
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(profileData));
+          localStorage.setItem(INBOX_KEY, JSON.stringify(inquiriesData));
+          applyProfile();
+          syncWorksEverywhere();
+          populateAdminPanel();
+          alert('Backup restored!');
+        } catch (err) {
+          alert('Invalid backup JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetWorksToDefault() {
+      if (!confirm('Reset all works back to the starter list?')) return;
+      worksData = defaultWorks.map(x => ({ ...x }));
+      syncWorksEverywhere();
+    }
+
+    function resetProfileToDefault() {
+      if (!confirm('Reset profile details back to defaults?')) return;
+      profileData = { ...defaultProfile };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profileData));
+      applyProfile();
+      populateAdminPanel();
+    }
+
+    // --- Lightbox & Contact Form ---
+    function openPreview(img, title, desc, tag, link) {
+      document.getElementById('pvTag').textContent = tag || 'SHOWCASE';
+      document.getElementById('pvImg').src = img;
+      document.getElementById('pvTitle').textContent = title;
+      document.getElementById('pvDesc').textContent = desc;
+      const a = document.getElementById('pvLink');
+      if (link && link !== '#') { a.href = link; a.style.display = 'inline-flex'; }
+      else { a.style.display = 'none'; }
+      document.getElementById('previewModal').classList.add('is-open');
+    }
+    function closePreview() { document.getElementById('previewModal').classList.remove('is-open'); }
+
+    function sendEmailForm(e) {
+      e.preventDefault();
+      const n = document.getElementById('fName').value.trim();
+      const c = document.getElementById('fContact').value.trim();
+      const m = document.getElementById('fMsg').value.trim();
+      inquiriesData.unshift({
+        id: Date.now(),
+        name: n,
+        contact: c,
+        message: m,
+        date: new Date().toLocaleString()
+      });
+      localStorage.setItem(INBOX_KEY, JSON.stringify(inquiriesData));
+      if (isAdminUnlocked()) renderAdminInboxAndStats();
+      window.location.href = `mailto:${profileData.email}?subject=${encodeURIComponent('Portfolio Inquiry from ' + n)}&body=${encodeURIComponent('Name: ' + n + '\nContact: ' + c + '\n\nMessage:\n' + m)}`;
+      e.target.reset();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeAdminAuth(); closeAdminPanel(); closePreview(); }
+    });
+
+    applyProfile();
+    updateAdminUIState();
+    renderArchive();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
